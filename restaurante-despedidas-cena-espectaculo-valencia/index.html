@@ -285,6 +285,19 @@
       .menu-card .menu-body{padding:14px 20px 24px}
       .cross-cta{padding:26px 22px}
     }
+    .plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:920px;margin:36px auto 0}
+    .plan-card{background:#fff;border-radius:var(--radio);box-shadow:0 10px 30px rgba(18,0,62,0.10);overflow:hidden;display:flex;flex-direction:column}
+    .plan-head{background:linear-gradient(135deg,var(--azul-marino),var(--azul-medio));color:#fff;text-align:center;padding:26px 20px}
+    .plan-head h3{color:#fff;margin:8px 0 6px}
+    .plan-head p{color:rgba(255,255,255,0.75);font-size:0.88rem}
+    .plan-icon{font-size:2rem}
+    .plan-precio{font-family:'Bebas Neue','Bebas Neue Fallback',sans-serif;font-size:2.2rem;color:var(--dorado-claro)}
+    .plan-pasos{list-style:none;margin:0;padding:24px 24px 8px;flex:1}
+    .plan-pasos li{display:flex;gap:12px;margin-bottom:14px;line-height:1.5}
+    .plan-pasos li>span:first-child{flex:0 0 26px;height:26px;border-radius:50%;background:var(--azul-marino);color:#fff;font-size:0.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+    .plan-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px 20px 24px}
+    .plan-alt{background:linear-gradient(135deg,#25D366,#128C7E)}
+    @media (max-width:768px){.plan-grid{grid-template-columns:1fr}}
 
     /* ===== OPINIONES (Google) ===== */
     #opiniones{background:linear-gradient(135deg,var(--azul-marino) 0%,var(--azul-medio) 100%)}
@@ -318,6 +331,8 @@
         <div class="nav-dd-menu">
           <a href="../restaurante-despedidas-comida/">🎺 Comida con charanga</a>
           <a href="../restaurante-despedidas-cena-espectaculo-valencia/" class="on">🎭 Cena con espectáculo</a>
+          <a href="../despedida-de-soltera-valencia/">💍 Despedida de soltera</a>
+          <a href="../despedida-de-soltero-valencia/">🥂 Despedida de soltero</a>
         </div>
       </div>
       <a href="../index.html#eventos">Cumpleaños</a>
@@ -342,6 +357,8 @@
     <div class="mm-group">Despedidas</div>
     <a href="../restaurante-despedidas-comida/" class="mm-sub" onclick="closeMobileMenu()">🎺 Comida con charanga</a>
     <a href="../restaurante-despedidas-cena-espectaculo-valencia/" class="mm-sub" onclick="closeMobileMenu()">🎭 Cena con espectáculo</a>
+    <a href="../despedida-de-soltera-valencia/" class="mm-sub" onclick="closeMobileMenu()">💍 Despedida de soltera</a>
+    <a href="../despedida-de-soltero-valencia/" class="mm-sub" onclick="closeMobileMenu()">🥂 Despedida de soltero</a>
     <a href="../index.html#eventos" onclick="closeMobileMenu()">Cumpleaños</a>
     <div class="mm-group">Eventos</div>
     <a href="../comidas-de-empresa/" class="mm-sub" onclick="closeMobileMenu()">🏢 Comida de empresa</a>
@@ -526,12 +543,12 @@
         <div class="actividades-grid" style="margin-top:32px">
         <div class="actividad-card">
           <div class="actividad-icon">💍</div>
-          <h3>Despedidas de soltera</h3>
+          <h3><a href="../despedida-de-soltera-valencia/" style="color:inherit;text-decoration:underline">Despedidas de soltera</a></h3>
           <p>Cena, show y baile para una noche que la novia no olvidará.</p>
         </div>
         <div class="actividad-card">
           <div class="actividad-icon">🥂</div>
-          <h3>Despedidas de soltero</h3>
+          <h3><a href="../despedida-de-soltero-valencia/" style="color:inherit;text-decoration:underline">Despedidas de soltero</a></h3>
           <p>Barra libre, espectáculo y DJ para cerrar la soltería por todo lo alto.</p>
         </div>
         <div class="actividad-card">
