@@ -411,6 +411,19 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:fl
 @media (max-width: 600px) { .blog-preview-grid { grid-template-columns: 1fr; } }
 </style>
   <script defer src="https://analytics.elpuertovalencia.com/script.js" data-website-id="6532ae6d-1deb-4a2d-a280-949ed3ed1293"></script>
+<style>
+.nav-dd{position:relative;padding:8px 0}
+.nav-dd-toggle{background:none;border:none;color:rgba(255,255,255,0.85);font:inherit;font-size:0.92rem;font-weight:500;cursor:pointer;padding:0;transition:color 0.2s;white-space:nowrap}
+.nav-dd-toggle:hover,.nav-dd.open .nav-dd-toggle{color:var(--blanco)}
+.nav-dd .caret{font-size:0.7rem;margin-left:2px}
+.nav-dd-menu{display:none;position:absolute;top:100%;left:-16px;min-width:230px;padding:10px;background:rgba(18,0,62,0.98);backdrop-filter:blur(12px);border:1px solid rgba(201,168,76,0.25);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,0.35);flex-direction:column;gap:2px}
+.nav-dd:hover .nav-dd-menu,.nav-dd.open .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:flex}
+.nav-dd-menu a{padding:10px 14px;border-radius:10px;white-space:nowrap}
+.nav-dd-menu a:hover{background:rgba(255,255,255,0.1)}
+.nav-mobile-menu{max-height:calc(100vh - 72px);overflow-y:auto}
+.nav-mobile-menu .mm-group{color:var(--dorado-claro);font-size:0.78rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding-top:6px}
+.nav-mobile-menu .mm-sub{padding-left:16px;font-size:1rem}
+</style>
 </head>
 <body>
 
@@ -419,10 +432,21 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:fl
     <a href="index.html" class="nav-logo"><picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="El Puerto Valencia - Restaurant & Show" width="120" height="60" /></picture></a>
     <div class="nav-links">
       <a href="index.html">Inicio</a>
-      <a href="halloween/" style="background:linear-gradient(135deg,#cc0000,#ff6600);color:#fff;padding:6px 14px;border-radius:50px;font-weight:700;font-size:0.88rem;animation:hwPulse 2s ease-in-out infinite">🎃 Halloween</a>
-      <a href="#eventos">Despedidas</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-toggle" aria-haspopup="true" aria-expanded="false">Despedidas <span class="caret">▾</span></button>
+        <div class="nav-dd-menu">
+          <a href="restaurante-despedidas-comida/">🎺 Comida con charanga</a>
+          <a href="restaurante-despedidas-cena-espectaculo-valencia/">🎭 Cena con espectáculo</a>
+        </div>
+      </div>
       <a href="#eventos">Cumpleaños</a>
-      <a href="comidas-de-empresa/">Comida de Empresa</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-toggle" aria-haspopup="true" aria-expanded="false">Eventos <span class="caret">▾</span></button>
+        <div class="nav-dd-menu">
+          <a href="comidas-de-empresa/">🏢 Comida de empresa</a>
+          <a href="halloween/">🎃 Halloween</a>
+        </div>
+      </div>
       <a href="#" onclick="event.preventDefault()">Packs</a>
       <a href="#actividades">Actividades</a>
       <a href="blog.html">Blog</a>
@@ -435,10 +459,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:fl
   </nav>
   <div class="nav-mobile-menu" id="mobileMenu">
     <a href="index.html" onclick="closeMobileMenu()">Inicio</a>
-    <a href="halloween/" onclick="closeMobileMenu()" style="background:linear-gradient(135deg,#cc0000,#ff6600);color:#fff;padding:10px 20px;border-radius:50px;font-weight:700;text-align:center;animation:hwPulse 2s ease-in-out infinite">🎃 Halloween — 31 Oct</a>
-    <a href="#eventos" onclick="closeMobileMenu()">Despedidas</a>
+    <div class="mm-group">Despedidas</div>
+    <a href="restaurante-despedidas-comida/" class="mm-sub" onclick="closeMobileMenu()">🎺 Comida con charanga</a>
+    <a href="restaurante-despedidas-cena-espectaculo-valencia/" class="mm-sub" onclick="closeMobileMenu()">🎭 Cena con espectáculo</a>
     <a href="#eventos" onclick="closeMobileMenu()">Cumpleaños</a>
-    <a href="comidas-de-empresa/" onclick="closeMobileMenu()">Comida de Empresa</a>
+    <div class="mm-group">Eventos</div>
+    <a href="comidas-de-empresa/" class="mm-sub" onclick="closeMobileMenu()">🏢 Comida de empresa</a>
+    <a href="halloween/" class="mm-sub" onclick="closeMobileMenu()">🎃 Halloween</a>
     <a href="#" onclick="event.preventDefault()">Packs</a>
     <a href="#actividades" onclick="closeMobileMenu()">Actividades</a>
     <a href="#valor" onclick="closeMobileMenu()">¿Por qué elegirnos?</a>
@@ -517,6 +544,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:fl
               <button class="btn-ver-menu" onclick="openModal('modal-menu-vegano')">🌱 Vegano</button>
               <button class="btn-ver-menu" onclick="openModal('modal-menu-vegetariano')">🥦 Vegetariano</button>
               <button class="btn-ver-menu" onclick="abrirActividad('uploads/actividades/comida con charanga y tardeo.webp','Comida con Charanga y Tardeo')">📸 Ver actividad</button>
+              <a class="btn-ver-menu" href="restaurante-despedidas-comida/">➕ Más info</a>
             </div>
           </div>
         </div>
@@ -532,7 +560,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:fl
           <div class="evento-body">
             <h3>Cena con espectáculo</h3>
             <p>Una noche que lo tiene todo: gastronomía de primera, shows en directo y una atmósfera que no encontrarás en ningún otro sitio. Música, sorpresas y una experiencia completa para los cinco sentidos.</p>
-            <button class="btn-ver-menu" onclick="openModal('modal-menu-espectaculo')">🎭 Ver menú</button>
+            <div class="evento-btns">
+              <button class="btn-ver-menu" onclick="openModal('modal-menu-espectaculo')">🎭 Ver menú</button>
+              <a class="btn-ver-menu" href="restaurante-despedidas-cena-espectaculo-valencia/">➕ Más info</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1508,6 +1539,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:fl
       mobileMenu.classList.toggle('open');
       hamburger.setAttribute('aria-expanded', mobileMenu.classList.contains('open'));
     });
+    document.querySelectorAll('.nav-dd-toggle').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const dd = btn.parentElement;
+        const open = !dd.classList.contains('open');
+        document.querySelectorAll('.nav-dd.open').forEach(d => { d.classList.remove('open'); d.firstElementChild.setAttribute('aria-expanded','false'); });
+        if (open) { dd.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+      });
+    });
+    document.addEventListener('click', () => document.querySelectorAll('.nav-dd.open').forEach(d => { d.classList.remove('open'); d.firstElementChild.setAttribute('aria-expanded','false'); }));
     function closeMobileMenu() {
       hamburger.classList.remove('open');
       mobileMenu.classList.remove('open');
