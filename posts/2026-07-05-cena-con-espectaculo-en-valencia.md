@@ -145,11 +145,11 @@ Todos nuestros menús contemplan alternativas específicas para vegetarianos, ve
 
 ### ¿Cuál es la duración media de una cena con espectáculo?
 
-La duración media de una cena con espectáculo en Valencia oscila entre las 3 y las 4 horas de experiencia inmersiva. El servicio suele comenzar a las 21:00 con los primeros acordes y el servicio de entrantes, extendiéndose el show principal hasta las 00:30 aproximadamente. Este ritmo pausado permite disfrutar de cada bocado sin prisas. La brisa marina y el arte fluyen en una armonía perfecta durante toda la noche.
+La duración media de una cena con espectáculo en Valencia oscila entre las 3 y las 4 horas de experiencia inmersiva. El servicio suele comenzar a las 21:00 con los primeros acordes y el servicio de entrantes. Este ritmo pausado permite disfrutar de cada bocado sin prisas. La brisa marina y el arte fluyen en una armonía perfecta durante toda la noche.
 
 ### ¿Se puede continuar la fiesta en el mismo local después del espectáculo?
 
-La mayoría de los locales en la Marina permiten continuar la celebración con música de DJ y servicio de coctelería hasta las 3:30 de la madrugada. Tras el show principal, el ambiente se transforma en un espacio dinámico donde los invitados pueden bailar y disfrutar de copas premium frente al mar. Esta opción evita desplazamientos innecesarios. La magia de la noche se prolonga sin interrupciones en un entorno sofisticado y seguro.
+La mayoría de los locales en la Marina permiten continuar la celebración con música de DJ y servicio de coctelería. Tras el show principal, el ambiente se transforma en un espacio dinámico donde los invitados pueden bailar y disfrutar de copas premium frente al mar. Esta opción evita desplazamientos innecesarios. La magia de la noche se prolonga sin interrupciones en un entorno sofisticado y seguro.
 
 ### ¿Cuál es el precio medio por persona para una experiencia completa en 2026?
 
