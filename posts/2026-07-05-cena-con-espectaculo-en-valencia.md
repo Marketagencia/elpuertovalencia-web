@@ -85,7 +85,7 @@ Elegir una **cena con espectáculo Valencia** significa apostar por un anfitrió
 
 Coordinar una **cena con espectáculo valencia** requiere una precisión casi arquitectónica para que la velada fluya con la naturalidad de la marea. Durante la temporada alta, que abarca de marzo a septiembre, el 85% de los espacios más exclusivos en La Marina de Valencia agotan sus plazas con semanas de antelación. Lo ideal es formalizar la reserva con un margen de 45 días, asegurando así la mejor ubicación frente al escenario o el mar.
 
-La gestión del presupuesto es el pilar de la tranquilidad. Un pack completo y profesional debe ser transparente, integrando el espectáculo, un menú de calidad y la bodega. Los precios suelen oscilar entre los 50€ y 85€ por persona. Al elegir paquetes cerrados, se eliminan las sorpresas desagradables al final de la noche, permitiendo que el anfitrión se enfoque exclusivamente en disfrutar.
+La gestión del presupuesto es el pilar de la tranquilidad. Un pack completo y profesional debe ser transparente, integrando el espectáculo, un menú de calidad y la bodega. Al elegir paquetes cerrados, se eliminan las sorpresas desagradables al final de la noche, permitiendo que el anfitrión se enfoque exclusivamente en disfrutar.
 
 La logística en el entorno de La Marina es privilegiada pero requiere orden. Existen más de 800 plazas de parking distribuidas entre el edificio Veles e Vents y el parking de Marina Norte, lo que facilita el acceso a grupos que se desplazan en vehículos privados. Para una experiencia sin fricciones, es fundamental comunicar al restaurante cualquier alergia o necesidad dietética especial al menos 72 horas antes del evento.
 
@@ -153,7 +153,7 @@ La mayoría de los locales en la Marina permiten continuar la celebración con m
 
 ### ¿Cuál es el precio medio por persona para una experiencia completa en 2026?
 
-El precio medio para una experiencia completa en 2026 se sitúa entre los 65€ y los 95€ por persona, dependiendo de la exclusividad del menú seleccionado. Esta inversión incluye la propuesta gastronómica de alta calidad, el espectáculo profesional y la primera copa tras la cena. Los grupos de más de 20 comensales suelen beneficiarse de tarifas especiales que reducen el coste final en un 12%, manteniendo siempre la excelencia en el producto.
+En El Puerto Valencia, la cena con espectáculo cuesta 39€ por persona. Incluye el menú, barra libre hasta el postre, espectáculo de música, juegos y baile, y DJ.
 
 ### ¿Es necesario un código de vestimenta específico para asistir a un dinner show?
 
