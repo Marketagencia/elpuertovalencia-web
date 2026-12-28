@@ -423,6 +423,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:fl
 .nav-mobile-menu{max-height:calc(100vh - 72px);overflow-y:auto}
 .nav-mobile-menu .mm-group{color:var(--dorado-claro);font-size:0.78rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding-top:6px}
 .nav-mobile-menu .mm-sub{padding-left:16px;font-size:1rem}
+/* ===== OPINIONES (Google) ===== */
+#opiniones{background:linear-gradient(135deg,var(--azul-marino) 0%,var(--azul-medio) 100%)}
+#opiniones .section-title{color:var(--blanco);text-align:center;margin-bottom:12px}
+#opiniones .tag{display:block;width:fit-content;margin:0 auto 18px}
+.rev-sub{color:rgba(255,255,255,0.75);text-align:center;margin:0 auto 28px;max-width:560px}
+.rev-summary{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:0 auto 40px;color:rgba(255,255,255,0.85)}
+.rev-score{font-family:'Bebas Neue','Bebas Neue Fallback',sans-serif;font-size:3.4rem;line-height:1;color:#fff}
+.rev-stars{color:#ffb400;letter-spacing:2px;font-size:1.2rem;white-space:nowrap}
+.rev-summary a{color:#fff;text-decoration:underline}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.18);border-radius:var(--radio);padding:28px 26px;display:flex;flex-direction:column;gap:16px}
+.rev-card blockquote{color:rgba(255,255,255,0.92);font-size:0.97rem;line-height:1.65;flex:1;margin:0}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--dorado),var(--rosa));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.rev-author strong{display:block;color:#fff;font-size:0.95rem}
+.rev-author span{color:rgba(255,255,255,0.6);font-size:0.8rem}
+.rev-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+@media (max-width:900px){.rev-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -903,21 +921,46 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:fl
     </div>
   </div>
 
-  <!-- ==================== TESTIMONIO ==================== -->
-  <section id="testimonio">
+  <!-- ==================== OPINIONES ==================== -->
+  <section id="opiniones">
     <div class="container">
-      <div class="testi-wrap">
-        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
-        <blockquote>
-          "Organizaron la despedida de soltera de mi amiga de principio a fin y fue PERFECTA. La terraza, el personal, todo estuvo de 10, la comida muy buena, la animación y el ambiente no paró en toda la tarde. Todo el mundo se fue encantado y con ganas de repetir."
-        </blockquote>
-        <div class="testi-author">
-          <div class="testi-avatar">L</div>
-          <div class="testi-meta">
-            <strong>Laura M.</strong>
-            <span>Despedida de soltera · Grupo de 35 personas</span>
-          </div>
-        </div>
+      <span class="tag">Opiniones reales</span>
+      <h2 class="section-title">Lo que dicen quienes ya han celebrado con nosotros</h2>
+      <p class="rev-sub">Reseñas de nuestros clientes en Google, tal y como las escribieron.</p>
+      <div class="rev-summary">
+        <span class="rev-score">4,2</span>
+        <span class="rev-stars" role="img" aria-label="Valoración media de 4,2 sobre 5">★★★★☆</span>
+        <span>Valoración media · más de 670 reseñas en <a href="https://www.google.com/maps?cid=11808794978613466856" target="_blank" rel="noopener">Google</a></span>
+      </div>
+      <div class="rev-grid">
+        <figure class="rev-card">
+          <div class="rev-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+          <blockquote>“Estuve celebrando una despedida el pasado sábado y salió todo muy bien. La gestión de la reserva fue un poco caótica por nuestra parte pero la organización supo resolver sin problemas. Si tienes una despedida y no quieres calentarte la cabeza recomiendo este sitio. Comida,bebida y charanga! Y nos hizo un tiempo estupendo, así que todo perfecto”</blockquote>
+          <figcaption class="rev-author">
+            <div class="rev-avatar" aria-hidden="true">P</div>
+            <div><strong>Pat B.</strong><span>Reseña en Google</span></div>
+          </figcaption>
+        </figure>
+        <figure class="rev-card">
+          <div class="rev-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+          <blockquote>“Experiencia maravillosa, novia encantada y una armonía que jamás nadie se puede imaginar, camareros y camareras super atentos y super competitivos !!! Muchas gracias Pablo por el buen equipo 👍🏻 nos veremos a la próxima.”</blockquote>
+          <figcaption class="rev-author">
+            <div class="rev-avatar" aria-hidden="true">S</div>
+            <div><strong>Samara M.</strong><span>Reseña en Google</span></div>
+          </figcaption>
+        </figure>
+        <figure class="rev-card">
+          <div class="rev-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+          <blockquote>“Quique el mejor camarero de todos alegre amable y simpático. […] La comida estupenda”</blockquote>
+          <figcaption class="rev-author">
+            <div class="rev-avatar" aria-hidden="true">M</div>
+            <div><strong>Mayte L.</strong><span>Reseña en Google</span></div>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="rev-actions">
+        <a href="https://www.google.com/maps?cid=11808794978613466856" class="btn btn-outline" target="_blank" rel="noopener">Ver todas las reseñas en Google</a>
+        <a href="https://g.page/r/CegWrKV3ROGjEBM/review" class="btn btn-primary" target="_blank" rel="noopener">Escribe tu reseña</a>
       </div>
     </div>
   </section>
