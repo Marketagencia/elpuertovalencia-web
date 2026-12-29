@@ -313,7 +313,7 @@
     baile:       ['La pista', 'Aquí se viene a bailar.', 'Reservar fecha', '../#contacto'],
     barra:       ['La barra', 'Barra libre hasta el postre y bono copas después.', 'Reservar fecha', '../#contacto'],
     sala:        ['Nuestro equipo de sala', 'Los que hacen que no os falte de nada.', 'Reservar fecha', '../#contacto'],
-    bienvenida:  ['Pasad, pasad', 'Os recibe el boss. Contadnos qué celebráis y para cuántos sois.', 'Reservar fecha', '../#contacto']
+    bienvenida:  ['Pasad, pasad', 'Os recibe el boss. Cuéntame qué quieres celebrar y cuántas personas sois.', 'Reservar fecha', '../#contacto']
   };
 
   window.PV = {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="comun/estilo.css?v=7">
+<link rel="stylesheet" href="comun/estilo.css?v=8">
 <base target="_top">
 <title>Restaurante Puerto Valencia</title>
 <script>if (self !== top) document.documentElement.classList.add('incrustada');</script>
@@ -133,13 +133,13 @@ body{background:#8fd3f4}
   </div>
 </div>
 
-<script src="comun/equipo.js?v=7"></script>
-<script src="comun/escenas.js?v=7"></script>
-<script src="comun/edificio.js?v=7"></script>
-<script src="comun/ui.js?v=7"></script>
-<script src="comun/musica.js?v=7"></script>
-<script src="comun/terraza.js?v=7"></script>
-<script src="comun/salon.js?v=7"></script>
+<script src="comun/equipo.js?v=8"></script>
+<script src="comun/escenas.js?v=8"></script>
+<script src="comun/edificio.js?v=8"></script>
+<script src="comun/ui.js?v=8"></script>
+<script src="comun/musica.js?v=8"></script>
+<script src="comun/terraza.js?v=8"></script>
+<script src="comun/salon.js?v=8"></script>
 <script>
 const svg = document.querySelector('.lienzo svg'), E = EDIFICIO, esc = document.querySelector('.escenario'), cartel = document.querySelector('.cartel');
 const arriba = h => h.y < 700;           /* plantas 1 y 2: solo luces al ritmo */
@@ -209,13 +209,13 @@ E.REJAS.forEach(([x, y, w, h], i) => {
 });
 s += `<g style="pointer-events:none">${E.delante()}</g>`;
 /* la puerta negra: la comida (de dia) */
-s += `<g class="solo-dia">${notita(52, 700, '#e91e8c', 0) + notita(100, 712, '#12003e', .8) + notita(134, 696, '#ff5c35', 1.6)}</g>`;
+s += `<g class="solo-dia">${notita(52, 668, '#e91e8c', 0) + notita(100, 680, '#12003e', .8) + notita(134, 664, '#ff5c35', 1.6)}</g>`;
 s += `<g class="puerta-terraza" tabindex="0" role="button" aria-label="Entrar a la comida con charanga">
   <rect class="aro" x="24" y="800" width="108" height="140" rx="6" fill="#0e0e12" stroke="#ffd166" stroke-width="3"><animate attributeName="stroke-opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></rect>
   <rect x="34" y="810" width="88" height="124" fill="#ffb347"/><circle cx="58" cy="848" r="12" fill="#e91e8c"/><circle cx="96" cy="872" r="14" fill="#00c4b4"/><circle cx="68" cy="902" r="11" fill="#fff" opacity=".8"/>
   <g class="hojas"><rect class="izq" x="34" y="810" width="44" height="124" fill="#17171c" stroke="#3a3a44" stroke-width="3"/><rect class="der" x="78" y="810" width="44" height="124" fill="#17171c" stroke="#3a3a44" stroke-width="3"/></g>
   <circle cx="72" cy="874" r="3" fill="#ffd166"/><circle cx="84" cy="874" r="3" fill="#ffd166"/>
-  <g class="solo-dia"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur=".95s" repeatCount="indefinite"/><rect x="6" y="728" width="146" height="50" rx="12" fill="#cc1a78" stroke="#fff" stroke-width="3"/><path d="M68,777h22l-11,14z" fill="#cc1a78"/><text x="79" y="764" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="33" letter-spacing="2" fill="#fff">TERRAZA</text></g></g>
+  <g class="solo-dia"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur=".95s" repeatCount="indefinite"/><rect x="6" y="698" width="146" height="80" rx="12" fill="#cc1a78" stroke="#fff" stroke-width="3"/><path d="M68,777h22l-11,14z" fill="#cc1a78"/><text x="79" y="764" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="33" letter-spacing="2" fill="#fff"><tspan x="79" y="733">COMIDA</tspan><tspan x="79" y="765">CHARANGA</tspan></text></g></g>
 </g>`;
 s += paseo(22, 6, -200, 1600, vespa) + `<g class="solo-dia">${paseo(46, 14, 1500, -200, amiga(0,{ropa:'#e91e8c',pelo:'#e0b45c',peinado:'largo',a:['vestido','velo'],bd:'saluda',ritmo:.7}) + amiga(58,{ropa:'#00c4b4',pelo:'#1f1a1a',peinado:'mono',piel:'#c98b62',a:['vestido'],bi:'arriba',ritmo:.65}) + amiga(116,{ropa:'#ff8c42',pelo:'#5a3826',peinado:'coleta',a:['vestido','gorro'],ritmo:.75}))}</g>`;
 
