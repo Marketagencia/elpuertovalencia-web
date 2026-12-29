@@ -1,0 +1,53 @@
+@font-face{font-family:'Bebas Neue';src:url(../../fonts/bebas-neue-latin.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-weight:300 600;src:url(../../fonts/inter-latin.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#12003e;color:#fff;overflow-x:hidden}
+.barra-sup{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;background:#0c0a2c;position:relative;z-index:5}
+.barra-sup img{height:44px;display:block}
+.pruebas{display:flex;gap:6px}
+.pruebas a{color:#ffffffb3;text-decoration:none;font-size:.85rem;padding:7px 14px;border-radius:99px;border:1px solid #ffffff26;white-space:nowrap}
+.pruebas a[aria-current]{background:#fff;color:#12003e;font-weight:600}
+.boton{display:inline-block;border:0;cursor:pointer;font:600 .9rem 'Inter',sans-serif;color:#fff;text-decoration:none;padding:11px 22px;border-radius:99px;background:linear-gradient(135deg,#d6401a,#cc1a78)}
+.boton.claro{background:#ffffff1f;border:1px solid #ffffff55}
+.boton.wa{background:#1fa855}
+.escenario{position:relative;height:calc(100vh - 64px);min-height:520px;overflow:hidden}
+.titular{position:absolute;left:0;right:0;top:2.5vh;text-align:center;z-index:2;pointer-events:none;padding:0 16px;text-shadow:0 3px 18px #0009}
+.titular h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.4rem,6.4vh,4.8rem);letter-spacing:.03em;line-height:1}
+.titular h1 em{font-style:normal;color:#ff8c42}
+.titular p{font-size:clamp(.9rem,2vh,1.1rem);margin-top:6px;opacity:.92}
+.esquina{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.lienzo{position:absolute;inset:0}
+.lienzo>svg{width:100%;height:100%;display:block}
+.hueco{cursor:pointer;outline:none}
+.hueco .marco{fill:transparent;stroke:#ffd166;stroke-width:0;transition:stroke-width .15s}
+.hueco:hover .marco,.hueco:focus-visible .marco{stroke-width:4}
+.globito{position:fixed;z-index:20;pointer-events:none;background:#fff;color:#12003e;font-weight:600;font-size:.85rem;padding:7px 13px;border-radius:99px;box-shadow:0 6px 20px #0006;transform:translate(-50%,-140%);white-space:nowrap;display:none}
+.ambientes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:22px 16px 40px;background:#12003e}
+.ambientes h2{width:100%;text-align:center;font:400 1.8rem 'Bebas Neue',sans-serif;letter-spacing:.04em;margin-bottom:4px}
+.ambientes button{cursor:pointer;background:#ffffff14;border:1px solid #ffffff2e;color:#fff;border-radius:99px;padding:9px 16px;font:500 .85rem 'Inter',sans-serif}
+.ambientes button:hover{background:#e91e8c}
+.velo{position:fixed;inset:0;background:#05021acc;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
+.velo.abierto{display:flex}
+.ficha{background:#fff;color:#12003e;border-radius:20px;overflow:hidden;width:min(680px,100%);max-height:92vh;overflow-y:auto;position:relative;animation:entra .3s ease-out}
+.ficha svg{width:100%;aspect-ratio:2/1;display:block}
+.ficha .texto{padding:20px 24px 24px}
+.ficha h3{font:400 2rem 'Bebas Neue',sans-serif;letter-spacing:.03em}
+.ficha p{color:#444;line-height:1.6;margin:6px 0 16px}
+.ficha .acciones{display:flex;gap:10px;flex-wrap:wrap}
+.ficha .cerrar,.ficha .paso{position:absolute;border:0;cursor:pointer;background:#000000a6;color:#fff;width:38px;height:38px;border-radius:50%;font-size:1.2rem}
+.ficha .cerrar{top:12px;right:12px}
+.ficha .paso{top:calc(min(680px,100vw - 32px)/4 - 19px)}
+.ficha .ant{left:10px}.ficha .sig{right:10px}
+@keyframes entra{from{transform:translateY(24px) scale(.97);opacity:0}}
+@media (max-width:760px){
+  .barra-sup .boton{display:none}
+  .barra-sup{padding:0 10px}
+  .barra-sup img{height:34px}
+  .pruebas a{padding:6px 9px;font-size:.75rem}
+  .escenario{height:auto;min-height:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .lienzo{position:relative;inset:auto;width:820px;height:700px}
+  .titular{position:sticky;left:0;top:0;width:100vw;padding-top:14px;margin-bottom:-110px}
+  .titular h1{font-size:2.4rem}
+  .esquina{position:sticky;left:0;bottom:0;width:100vw;justify-content:center;padding:10px;margin-top:-60px}
+}
+@media (max-width:460px){.pruebas .nombre{display:none}.pruebas a{padding:8px 14px}}

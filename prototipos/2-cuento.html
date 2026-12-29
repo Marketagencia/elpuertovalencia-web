@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="comun/estilo.css">
+<title>Prueba 2 · Cuento ilustrado</title>
+<style>
+body{background:#8fd3f4}
+.escenario{background:#8fd3f4}
+.titular{color:#12003e;text-shadow:0 2px 14px #fff}
+.titular h1 em{color:#cc1a78}
+.hoja{transition:transform .8s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box}
+.hoja.i{transform-origin:left}.hoja.d{transform-origin:right}
+.on .hoja{transform:scaleX(.14)}
+.hueco:hover .dentro{filter:brightness(1.12)}
+.cartel{position:absolute;z-index:4;right:20px;top:50%;width:min(340px,calc(100% - 40px));transform:translate(30px,-50%);opacity:0;pointer-events:none;background:#fff;color:#12003e;border-radius:20px;padding:24px;box-shadow:0 20px 60px #12003e55;transition:.4s}
+.cartel.abierto{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.cartel h2{font:400 2rem 'Bebas Neue',sans-serif;letter-spacing:.03em}
+.cartel p{color:#444;line-height:1.6;margin:6px 0 16px}
+.cartel .acciones{display:flex;flex-wrap:wrap;gap:8px}
+.cartel .boton.claro{background:#f4f0ff;border-color:#d9d0f5;color:#12003e}
+.zoom .titular{opacity:0}.titular{transition:opacity .3s}
+@media (max-width:760px){.cartel{position:fixed;top:auto;right:10px;left:10px;bottom:10px;width:auto;transform:translateY(30px)}.cartel.abierto{transform:none}}
+</style>
+</head>
+<body>
+<main class="escenario">
+  <div class="titular"><h1>La casa azul <em>del puerto</em></h1><p>Llama a una ventana y asómate</p></div>
+  <div class="lienzo"><svg preserveAspectRatio="xMidYMid meet" overflow="visible"></svg></div>
+  <aside class="cartel" aria-live="polite"><h2></h2><p></p><div class="acciones"><a class="boton cta" href="#"></a><button class="boton claro sig">Siguiente ventana ›</button><button class="boton claro volver">Volver a la calle</button></div></aside>
+</main>
+<script src="comun/equipo.js"></script>
+<script src="comun/escenas.js"></script>
+<script src="comun/edificio.js"></script>
+<script src="comun/ui.js"></script>
+<script>
+const svg = document.querySelector('.lienzo svg'), E = EDIFICIO, esc = document.querySelector('.escenario'), cartel = document.querySelector('.cartel');
+const nube = (x, y, k, d) => `<g><animateTransform attributeName="transform" type="translate" from="-500 0" to="1900 0" dur="${d}s" begin="-${x}s" repeatCount="indefinite"/><g transform="translate(0 ${y}) scale(${k})" fill="#fff" opacity=".92"><ellipse rx="70" ry="24"/><circle cx="-20" cy="-18" r="28"/><circle cx="24" cy="-12" r="22"/></g></g>`;
+const paseo = (dur, ini, de, a, dibujo) => `<g style="pointer-events:none"><animateTransform attributeName="transform" type="translate" from="${de} 0" to="${a} 0" dur="${dur}s" begin="-${ini}s" repeatCount="indefinite"/>${dibujo}</g>`;
+const vespa = `<g transform="translate(0 978)"><g fill="#222"><circle cx="-42" r="17"/><circle cx="46" r="17"/></g><g fill="#c9ced6"><circle cx="-42" r="7"/><circle cx="46" r="7"/></g><path d="M-68,-6q4,-36 40,-32l14,26h30l18,-40h12l-6,42q-10,14 -30,12h-78z" fill="#00c4b4"/><rect x="-52" y="-44" width="44" height="10" rx="5" fill="#2a2230"/></g>`;
+let s = `<defs><linearGradient id="cielo" gradientUnits="userSpaceOnUse" x1="0" y1="-160" x2="0" y2="900"><stop offset="0" stop-color="#6cc4f5"/><stop offset="1" stop-color="#ffe3c4"/></linearGradient></defs>
+<rect x="-3000" y="-2000" width="7360" height="3400" fill="url(#cielo)"/>
+<circle cx="1250" cy="30" r="58" fill="#ffd166"/><circle cx="1250" cy="30" r="80" fill="#ffd166" opacity=".3"><animate attributeName="r" values="72;92;72" dur="4s" repeatCount="indefinite"/></circle>
+${nube(20,60,1,70)}${nube(48,150,.7,95)}${nube(75,-40,1.25,110)}
+<rect x="-3000" y="934" width="7360" height="14" fill="#cfc9c2"/><rect x="-3000" y="946" width="7360" height="700" fill="#6c7079"/><path d="M-3000,994H4360" stroke="#fff" stroke-width="6" stroke-dasharray="60 46"/>
+${E.fachada()}`;
+E.H.forEach((h, i) => {
+  s += `<g data-id="${h.id}" data-i="${i}"><clipPath id="c${i}"><path d="${E.silueta(h)}"/></clipPath>
+    <g clip-path="url(#c${i})"><g class="dentro">${PV.hueco(h.id, h.x, h.y, h.w, h.h)}</g>
+      <rect class="hoja i" x="${h.x}" y="${h.y}" width="${h.w/2}" height="${h.h}" fill="${h.y>700?'#c6cbd1':'#7a5038'}" stroke="${h.y>700?'#8d949d':'#4a2f20'}" stroke-width="3"/>
+      <rect class="hoja d" x="${h.x+h.w/2}" y="${h.y}" width="${h.w/2}" height="${h.h}" fill="${h.y>700?'#c6cbd1':'#7a5038'}" stroke="${h.y>700?'#8d949d':'#4a2f20'}" stroke-width="3"/></g>
+    <path class="marco" d="${E.silueta(h)}"/></g>`;
+});
+const amiga = (x, o) => PV.persona(Object.assign({x, y:936, s:.72, piernas:true}, o));
+s += `<g style="pointer-events:none">${E.delante()}</g>`;
+s += paseo(22, 6, -200, 1600, vespa) + paseo(46, 14, 1500, -200, amiga(0,{ropa:'#e91e8c',pelo:'#e0b45c',peinado:'largo',a:['vestido','velo'],bd:'saluda',ritmo:.7}) + amiga(58,{ropa:'#00c4b4',pelo:'#1f1a1a',peinado:'mono',piel:'#c98b62',a:['vestido'],bi:'arriba',ritmo:.65}) + amiga(116,{ropa:'#ff8c42',pelo:'#5a3826',peinado:'coleta',a:['vestido','gorro'],ritmo:.75}));
+svg.innerHTML = s;
+UI.init(2);
+
+/* camara */
+const BASE = [0, -165, 1360, 1179];
+let vista = BASE.slice(), anim, actual = null;
+const fijar = v => { vista = v; svg.setAttribute('viewBox', v.join(' ')); };
+function volar(destino) {
+  cancelAnimationFrame(anim);
+  if (UI.quieto) return fijar(destino);
+  const desde = vista.slice(), t0 = performance.now();
+  (function paso(t) { let k = Math.min(1, Math.max(0, (t - t0) / 900)); k = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k+2, 3)/2; fijar(desde.map((v, i) => v + (destino[i] - v) * k)); if (k < 1) anim = requestAnimationFrame(paso); })(t0);
+}
+function mirar(i) {
+  const h = E.H[i], movil = innerWidth <= 760, ancho = svg.clientWidth, alto = svg.clientHeight;
+  actual = i; if (movil) { esc.scrollLeft = 0; }
+  const anchoVisible = movil ? esc.clientWidth : ancho;
+  const k = Math.min((alto * (movil ? .5 : .7)) / h.h, (anchoVisible * (movil ? .7 : .45)) / h.w);   /* px por unidad */
+  const cx = movil ? anchoVisible / 2 : (ancho - 360) / 2, cy = movil ? alto * .36 : alto / 2;
+  volar([h.x + h.w/2 - cx / k, h.y + h.h/2 - cy / k, ancho / k, alto / k]);
+  const d = PV.info(h.id);
+  cartel.querySelector('h2').textContent = d.titulo; cartel.querySelector('p').textContent = d.texto;
+  const a = cartel.querySelector('.cta'); a.textContent = d.cta; a.href = d.enlace;
+  cartel.classList.add('abierto'); esc.classList.add('zoom');
+}
+function salir() { actual = null; volar(BASE); cartel.classList.remove('abierto'); esc.classList.remove('zoom'); UI.centrar(); }
+cartel.querySelector('.volver').onclick = salir;
+cartel.querySelector('.sig').onclick = () => mirar((actual + 1) % E.H.length);
+addEventListener('keydown', e => { if (e.key === 'Escape') salir(); });
+addEventListener('resize', () => actual === null ? fijar(BASE.slice()) : mirar(actual));
+fijar(BASE.slice());
+const huecos = [...svg.querySelectorAll('[data-id]')];
+huecos.forEach(g => UI.ventana(g, g.dataset.id, () => mirar(+g.dataset.i)));
+huecos.forEach((g, i) => setTimeout(() => g.classList.add('on'), UI.quieto ? 0 : 600 + ((i * 5) % huecos.length) * 140));
+</script>
+</body>
+</html>

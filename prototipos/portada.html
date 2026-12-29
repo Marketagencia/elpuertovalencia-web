@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="comun/estilo.css">
+<title>Portada · El Puerto Valencia</title>
+<style>
+body{background:#8fd3f4}
+.escenario{background:#8fd3f4;transition:background 2.4s}
+.escenario.noche{background:#141a47}
+.titular{color:#12003e;text-shadow:0 2px 14px #fff;transition:color 1.6s,opacity .3s,text-shadow 1.6s}
+.titular h1 em{color:#cc1a78;white-space:nowrap}
+.noche .titular{color:#fff;text-shadow:0 3px 18px #000c}
+.noche .titular h1 em{color:#ff8c42}
+.zoom .titular{opacity:0}
+.paseo{transition:opacity .4s}.zoom .paseo{opacity:0}
+.hoja{transition:transform .8s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box}
+.hoja.i{transform-origin:left}.hoja.d{transform-origin:right}
+.on .hoja{transform:scaleX(.14)}
+.hueco:hover .dentro{filter:brightness(1.12)}
+
+/* dia y noche */
+.tinte,.nocturno{transition:opacity 2.4s ease-in-out;pointer-events:none}
+.tinte,.nocturno{opacity:0}
+.noche .tinte,.noche .nocturno{opacity:1}
+.sol{transition:transform 2.4s ease-in}.noche .sol{transform:translateY(900px)}
+.luna{transition:transform 2.4s ease-out;transform:translateY(520px)}.noche .luna{transform:none}
+.ocaso{opacity:0;pointer-events:none}
+.cambiando .ocaso{animation:ocaso 2.4s ease-in-out}
+@keyframes ocaso{50%{opacity:.75}}
+.solo-noche{opacity:0;transition:opacity 2.4s ease-in-out;pointer-events:none}.noche .solo-noche{opacity:1}
+.solo-dia{transition:opacity 1.2s}.noche .solo-dia{opacity:0;pointer-events:none}
+.puerta-show{cursor:pointer;outline:none;pointer-events:none}
+.noche .puerta-show{pointer-events:auto}
+.noche .puerta-show .hoja{transform:scaleX(.14)}
+.cartel-show{cursor:pointer;outline:none;pointer-events:none}
+.noche .cartel-show{pointer-events:auto}
+.cartel-show:focus-visible rect{stroke:#fff;stroke-width:6}
+.momento{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;background:#fffffff0;border-radius:99px;padding:4px;box-shadow:0 8px 24px #0003}
+.momento button{border:0;background:none;cursor:pointer;font:600 .85rem 'Inter',sans-serif;color:#12003e;padding:9px 16px;border-radius:99px;white-space:nowrap;transition:background .4s,color .4s}
+.momento button[aria-pressed=true]{background:#12003e;color:#fff}
+
+.luz-ventana{pointer-events:none}
+.puerta-terraza{cursor:pointer;outline:none}
+.puerta-terraza .hojas rect{transition:transform .35s;transform-box:fill-box}
+.puerta-terraza .izq{transform-origin:left}.puerta-terraza .der{transform-origin:right}
+.puerta-terraza:hover .hojas rect,.puerta-terraza:focus-visible .hojas rect{transform:scaleX(.18)}
+.puerta-terraza:focus-visible .aro{stroke:#fff;stroke-width:6}
+.noche .puerta-terraza{pointer-events:none}
+
+.cartel{position:absolute;z-index:4;right:20px;top:50%;width:min(340px,calc(100% - 40px));transform:translate(30px,-50%);opacity:0;pointer-events:none;background:#fff;color:#12003e;border-radius:20px;padding:24px;box-shadow:0 20px 60px #12003e55;transition:.4s}
+.cartel.abierto{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.cartel h2{font:400 2rem 'Bebas Neue',sans-serif;letter-spacing:.03em}
+.cartel p{color:#444;line-height:1.6;margin:6px 0 16px}
+.cartel .acciones{display:flex;flex-wrap:wrap;gap:8px}
+.cartel .boton.claro{background:#f4f0ff;border-color:#d9d0f5;color:#12003e}
+
+.dentro-de{position:fixed;inset:0;z-index:25;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.dentro-de.abierta{opacity:1;visibility:visible;transition:opacity .5s}
+#terraza{background:#86a9c4}
+@media (min-width:761px){#terraza .rotulo{left:auto;right:20px}}   /* la barraca del mural queda a la vista */#salon{background:#14062e}
+.dentro-de .vista{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.dentro-de .vista svg{display:block;width:100%;height:100%;min-width:calc(100vh * 1.45);transform:scale(1.18);transform-origin:50% 70%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.dentro-de.abierta .vista svg{transform:scale(1)}
+.rotulo{position:absolute;left:20px;top:20px;max-width:min(390px,calc(100% - 40px));background:#fffffff2;color:#12003e;border-radius:20px;padding:20px 22px;box-shadow:0 16px 50px #12003e55}
+.rotulo h2{font:400 2rem/1.05 'Bebas Neue',sans-serif;letter-spacing:.03em}
+.rotulo p{color:#444;margin:8px 0 4px;line-height:1.5;font-size:.95rem}
+.rotulo .etiqueta{display:inline-block;background:#ffd166;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.82rem;margin:4px 0 14px}
+.rotulo .acciones{display:flex;flex-wrap:wrap;gap:8px}
+.boton.suave{background:#f4f0ff;border:1px solid #d9d0f5;color:#12003e}
+@media (max-width:760px){
+  .cartel{position:fixed;top:auto;right:10px;left:10px;bottom:10px;width:auto;transform:translateY(30px)}.cartel.abierto{transform:none}
+  .rotulo{top:auto;bottom:10px;left:10px;right:10px;max-width:none;padding:14px 16px}.rotulo h2{font-size:1.6rem}.rotulo p{display:none}.rotulo .boton{padding:9px 14px;font-size:.82rem}
+  .lienzo{margin-bottom:118px}                                  /* sitio para los botones bajo el edificio */
+  .momento{position:sticky;left:calc(50vw - 150px);bottom:64px;width:300px;justify-content:center;margin-top:-108px}
+  .momento button{font-size:.8rem;padding:8px 12px}
+  .esquina{margin-top:0}
+}
+</style>
+</head>
+<body>
+<main class="escenario">
+  <div class="titular"><h1>Restaurante <em>Puerto Valencia</em></h1><p></p></div>
+  <div class="lienzo"><svg preserveAspectRatio="xMidYMid meet" overflow="visible"></svg></div>
+  <aside class="cartel" aria-live="polite"><h2></h2><p></p><div class="acciones"><a class="boton cta" href="#"></a><button class="boton claro volver">Volver a la calle</button></div></aside>
+  <div class="momento" role="group" aria-label="Momento del día"><button data-momento="dia" aria-pressed="true">☀️ Día · Comida</button><button data-momento="noche" aria-pressed="false">🌙 Noche · Cena show</button></div>
+  <div class="esquina"><button class="boton claro sonido" style="color:#12003e;background:#ffffffd9">🔊 Poner música</button><button class="boton entrar"></button></div>
+</main>
+
+<div class="dentro-de" id="terraza" role="dialog" aria-label="Comida con charanga">
+  <div class="vista"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <div class="rotulo">
+    <h2>Comida con charanga y tardeo</h2>
+    <p>Con la charanga tocando entre las mesas, DJ y tardeo hasta las 20h. De abril a octubre, dentro o en la terraza. De noviembre a marzo, dentro.</p>
+    <span class="etiqueta">36€ por persona · Terraza de abril a octubre</span>
+    <div class="acciones">
+      <a class="boton" href="../restaurante-despedidas-comida/">Ver el plan y el menú</a>
+      <a class="boton wa" target="_blank" rel="noopener" href="https://wa.me/34644044860?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20comida%20con%20charanga">WhatsApp</a>
+      <button class="boton suave sonido">🔊</button>
+      <button class="boton suave salir">Volver a la calle</button>
+    </div>
+  </div>
+</div>
+
+<div class="dentro-de" id="salon" role="dialog" aria-label="Cena con espectáculo">
+  <div class="vista"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <div class="rotulo">
+    <h2>Cena con espectáculo</h2>
+    <p>Menú con barra libre hasta el postre, show de música, juegos y baile, DJ y bono copas.</p>
+    <span class="etiqueta">39€ por persona</span>
+    <div class="acciones">
+      <a class="boton" href="../restaurante-despedidas-cena-espectaculo-valencia/">Ver el plan y el menú</a>
+      <a class="boton wa" target="_blank" rel="noopener" href="https://wa.me/34644044860?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20cena%20con%20espect%C3%A1culo">WhatsApp</a>
+      <button class="boton suave sonido">🔊</button>
+      <button class="boton suave salir">Volver a la calle</button>
+    </div>
+  </div>
+</div>
+
+<script src="comun/equipo.js"></script>
+<script src="comun/escenas.js"></script>
+<script src="comun/edificio.js"></script>
+<script src="comun/ui.js"></script>
+<script src="comun/musica.js"></script>
+<script src="comun/terraza.js"></script>
+<script src="comun/salon.js"></script>
+<script>
+const svg = document.querySelector('.lienzo svg'), E = EDIFICIO, esc = document.querySelector('.escenario'), cartel = document.querySelector('.cartel');
+const arriba = h => h.y < 700;           /* plantas 1 y 2: solo luces al ritmo */
+
+/* ---------- la calle ---------- */
+const nube = (x, y, k, d) => `<g><animateTransform attributeName="transform" type="translate" from="-500 0" to="1900 0" dur="${d}s" begin="-${x}s" repeatCount="indefinite"/><g transform="translate(0 ${y}) scale(${k})" fill="#fff" opacity=".92"><ellipse rx="70" ry="24"/><circle cx="-20" cy="-18" r="28"/><circle cx="24" cy="-12" r="22"/></g></g>`;
+const paseo = (dur, ini, de, a, dibujo) => `<g class="paseo" style="pointer-events:none"><animateTransform attributeName="transform" type="translate" from="${de} 0" to="${a} 0" dur="${dur}s" begin="-${ini}s" repeatCount="indefinite"/>${dibujo}</g>`;
+const vespa = `<g transform="translate(0 978)"><g fill="#222"><circle cx="-42" r="17"/><circle cx="46" r="17"/></g><g fill="#c9ced6"><circle cx="-42" r="7"/><circle cx="46" r="7"/></g><path d="M-68,-6q4,-36 40,-32l14,26h30l18,-40h12l-6,42q-10,14 -30,12h-78z" fill="#00c4b4"/><rect x="-52" y="-44" width="44" height="10" rx="5" fill="#2a2230"/></g>`;
+const amiga = (x, o) => PV.persona(Object.assign({ x, y: 936, s: .72, piernas: true }, o));
+const notita = (x, y, c, d) => `<g opacity="0" style="pointer-events:none"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="-${d}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;-14 -60" dur="2.4s" begin="-${d}s" repeatCount="indefinite"/><g transform="translate(${x} ${y})" fill="${c}"><circle r="7"/><rect x="5" y="-24" width="3.5" height="24"/><path d="M8,-24q14,3 9,17q0,-9 -9,-9z"/></g></g>`;
+const blanco = t => t.replace(/(fill|stroke)="#[0-9a-fA-F]{3,8}"/g, '$1="#fff"');   /* silueta para la mascara */
+
+let s = `<defs>
+  <linearGradient id="cielo" gradientUnits="userSpaceOnUse" x1="0" y1="-160" x2="0" y2="900"><stop offset="0" stop-color="#6cc4f5"/><stop offset="1" stop-color="#ffe3c4"/></linearGradient>
+  <linearGradient id="atardecer" gradientUnits="userSpaceOnUse" x1="0" y1="-160" x2="0" y2="1014"><stop offset="0" stop-color="#7b2cbf"/><stop offset=".55" stop-color="#ff6b35"/><stop offset="1" stop-color="#ffb703"/></linearGradient>
+  <linearGradient id="anochecer" gradientUnits="userSpaceOnUse" x1="0" y1="-160" x2="0" y2="1014"><stop offset="0" stop-color="#050a2e" stop-opacity=".9"/><stop offset="1" stop-color="#1b1145" stop-opacity=".64"/></linearGradient>
+  <radialGradient id="foco"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="farol"><stop offset="0" stop-color="#ffd166" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  <mask id="huecos" maskUnits="userSpaceOnUse" x="-3000" y="-2000" width="7360" height="3700">
+    <rect x="-3000" y="-2000" width="7360" height="3700" fill="#fff"/>
+    ${E.H.map(h => `<path d="${E.silueta(h)}" fill="#000"/>`).join('')}
+    ${E.REJAS.map(([x, y, w, h]) => `<path d="${E.arco(x, y, w, h)}" fill="#000"/>`).join('')}
+    ${blanco(E.delante())}
+  </mask>
+</defs>
+<rect x="-3000" y="-2000" width="7360" height="3400" fill="url(#cielo)"/>
+<g class="sol"><circle cx="1250" cy="30" r="58" fill="#ffd166"/><circle cx="1250" cy="30" r="80" fill="#ffd166" opacity=".3"><animate attributeName="r" values="72;92;72" dur="4s" repeatCount="indefinite"/></circle></g>
+${nube(20, 60, 1, 70)}${nube(48, 150, .7, 95)}${nube(75, -40, 1.25, 110)}
+<rect x="-3000" y="934" width="7360" height="14" fill="#cfc9c2"/><rect x="-3000" y="946" width="7360" height="700" fill="#6c7079"/><path d="M-3000,994H4360" stroke="#fff" stroke-width="6" stroke-dasharray="60 46"/>
+${E.fachada()}`;
+
+E.H.forEach((h, i) => {
+  if (arriba(h)) {
+    const bw = h.w / 4;
+    s += `<g class="luz-ventana" data-x="${h.x}" data-planta="${h.y < 500 ? 0 : 1}"><clipPath id="c${i}"><path d="${E.silueta(h)}"/></clipPath>
+      <g clip-path="url(#c${i})"><rect x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" fill="#2a0f4a"/>
+        <rect class="color" x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}"/>
+        <ellipse class="brillo" cx="${h.x + h.w/2}" cy="${h.y + h.h*.35}" rx="${h.w*.45}" ry="${h.h*.3}" fill="url(#foco)"/>
+        ${[0,1,2,3].map(k => `<rect class="barra" x="${h.x + k*bw + 2}" y="${h.y + h.h - 10}" width="${bw - 4}" height="${h.h}" rx="2" fill="#fff" opacity=".75"/>`).join('')}
+        <rect x="${h.x}" y="${h.y}" width="${h.w*.1}" height="${h.h}" fill="#7a5038"/><rect x="${h.x + h.w*.9}" y="${h.y}" width="${h.w*.1}" height="${h.h}" fill="#7a5038"/>
+      </g></g>`;
+    return;
+  }
+  if (h.id === 'barra') {
+    const hoja = (lado, x) => `<g class="hoja ${lado}"><rect x="${x}" y="${h.y}" width="${h.w/2}" height="${h.h}" fill="#6b3a22" stroke="#3d2013" stroke-width="3"/><rect x="${x + 9}" y="${h.y + 34}" width="${h.w/2 - 18}" height="44" rx="3" fill="none" stroke="#3d2013" stroke-width="3"/><rect x="${x + 9}" y="${h.y + 90}" width="${h.w/2 - 18}" height="48" rx="3" fill="none" stroke="#3d2013" stroke-width="3"/><circle cx="${lado === 'i' ? x + h.w/2 - 7 : x + 7}" cy="${h.y + 84}" r="3" fill="#ffd166"/></g>`;
+    s += `<g class="puerta-show hueco" tabindex="-1" role="button" aria-label="Entrar a la cena con espectáculo"><clipPath id="c${i}"><path d="${E.silueta(h)}"/></clipPath>
+      <g clip-path="url(#c${i})">${PV.hueco(h.id, h.x, h.y, h.w, h.h)}${hoja('i', h.x)}${hoja('d', h.x + h.w/2)}</g>
+      <path class="marco" d="${E.silueta(h)}"/></g>`;
+    return;
+  }
+  s += `<g data-id="${h.id}" data-i="${i}"><clipPath id="c${i}"><path d="${E.silueta(h)}"/></clipPath>
+    <g clip-path="url(#c${i})"><g class="dentro">${PV.hueco(h.id, h.x, h.y, h.w, h.h)}</g>
+      <rect class="hoja i" x="${h.x}" y="${h.y}" width="${h.w/2}" height="${h.h}" fill="#c6cbd1" stroke="#8d949d" stroke-width="3"/>
+      <rect class="hoja d" x="${h.x+h.w/2}" y="${h.y}" width="${h.w/2}" height="${h.h}" fill="#c6cbd1" stroke="#8d949d" stroke-width="3"/></g>
+    <path class="marco" d="${E.silueta(h)}"/></g>`;
+});
+
+/* de noche, las cuatro ventanas con reja de abajo tambien se encienden al ritmo */
+E.REJAS.forEach(([x, y, w, h], i) => {
+  const forma = E.arco(x, y, w, h), bw = w / 4;
+  s += `<g class="solo-noche"><g class="luz-ventana" data-x="${x}" data-planta="2"><clipPath id="rj${i}"><path d="${forma}"/></clipPath>
+    <g clip-path="url(#rj${i})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2a0f4a"/>
+      <rect class="color" x="${x}" y="${y}" width="${w}" height="${h}"/>
+      <ellipse class="brillo" cx="${x + w / 2}" cy="${y + h * .3}" rx="${w * .45}" ry="${h * .25}" fill="url(#foco)"/>
+      ${[0, 1, 2, 3].map(k => `<rect class="barra" x="${x + k * bw + 2}" y="${y + h - 10}" width="${bw - 4}" height="${h}" rx="2" fill="#fff" opacity=".6"/>`).join('')}</g>
+    <g stroke="#1c1630" stroke-width="3" fill="none">${[9, 19, 29, 39, 49].filter(d => d < w).map(d => `<path d="M${x + d},${y + 28}v${h - 28}"/>`).join('')}<path d="M${x},${y + 28}h${w}M${x},${y + 80}h${w}"/><path d="${forma}" stroke-width="4"/></g></g></g>`;
+});
+s += `<g style="pointer-events:none">${E.delante()}</g>`;
+/* la puerta negra: la comida (de dia) */
+s += `<g class="solo-dia">${notita(52, 700, '#e91e8c', 0) + notita(100, 712, '#12003e', .8) + notita(134, 696, '#ff5c35', 1.6)}</g>`;
+s += `<g class="puerta-terraza" tabindex="0" role="button" aria-label="Entrar a la comida con charanga">
+  <rect class="aro" x="24" y="800" width="108" height="140" rx="6" fill="#0e0e12" stroke="#ffd166" stroke-width="3"><animate attributeName="stroke-opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></rect>
+  <rect x="34" y="810" width="88" height="124" fill="#ffb347"/><circle cx="58" cy="848" r="12" fill="#e91e8c"/><circle cx="96" cy="872" r="14" fill="#00c4b4"/><circle cx="68" cy="902" r="11" fill="#fff" opacity=".8"/>
+  <g class="hojas"><rect class="izq" x="34" y="810" width="44" height="124" fill="#17171c" stroke="#3a3a44" stroke-width="3"/><rect class="der" x="78" y="810" width="44" height="124" fill="#17171c" stroke="#3a3a44" stroke-width="3"/></g>
+  <circle cx="72" cy="874" r="3" fill="#ffd166"/><circle cx="84" cy="874" r="3" fill="#ffd166"/>
+  <g class="solo-dia"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur=".95s" repeatCount="indefinite"/><rect x="6" y="728" width="146" height="50" rx="12" fill="#cc1a78" stroke="#fff" stroke-width="3"/><path d="M68,777h22l-11,14z" fill="#cc1a78"/><text x="79" y="764" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="33" letter-spacing="2" fill="#fff">TERRAZA</text></g></g>
+</g>`;
+s += paseo(22, 6, -200, 1600, vespa) + paseo(46, 14, 1500, -200, amiga(0,{ropa:'#e91e8c',pelo:'#e0b45c',peinado:'largo',a:['vestido','velo'],bd:'saluda',ritmo:.7}) + amiga(58,{ropa:'#00c4b4',pelo:'#1f1a1a',peinado:'mono',piel:'#c98b62',a:['vestido'],bi:'arriba',ritmo:.65}) + amiga(116,{ropa:'#ff8c42',pelo:'#5a3826',peinado:'coleta',a:['vestido','gorro'],ritmo:.75}));
+
+/* ---------- anochecer ---------- */
+s += `<rect class="ocaso" x="-3000" y="-2000" width="7360" height="3700" fill="url(#atardecer)"/>`;
+s += `<rect class="tinte" x="-3000" y="-2000" width="7360" height="3700" fill="url(#anochecer)" mask="url(#huecos)"/>`;
+s += `<g class="nocturno">
+  <g fill="#fff">${Array.from({ length: 130 }, (_, i) => { const x = (i * 733) % 2000 - 320, y = (i * 397) % 620 - 420; return (x > 130 && x < 1190 && y > 90) ? '' : `<circle cx="${x}" cy="${y}" r="${1.2 + i % 3 * .7}"><animate attributeName="opacity" values="1;.2;1" dur="${2 + i % 5 * .6}s" repeatCount="indefinite"/></circle>`; }).join('')}</g>
+  ${E.REJAS.map(([x, y, w, h]) => `<ellipse cx="${x + w / 2}" cy="${y + h / 2}" rx="${w}" ry="${h * .62}" fill="url(#farol)" opacity=".35"/>`).join('')}
+  <circle cx="355" cy="578" r="70" fill="url(#farol)"/><circle cx="490" cy="578" r="70" fill="url(#farol)"/><ellipse cx="420" cy="945" rx="150" ry="24" fill="url(#farol)" opacity=".6"/>
+</g>`;
+s += `<g class="nocturno"><g class="luna"><circle cx="1250" cy="40" r="84" fill="#fff3c4" opacity=".14"/><path d="M1262,-8a52,52 0 1 0 34,86a44,44 0 0 1 -34,-86z" fill="#fff3c4"/></g></g>`;
+/* rotulo de la puerta principal: la cena con espectaculo (de noche) */
+s += `<g class="nocturno" style="pointer-events:none"><path d="M872,926L834,1014H1006L968,926Z" fill="#b5123b"/><ellipse cx="920" cy="926" rx="100" ry="15" fill="url(#farol)"/></g>`;
+s += `<g class="nocturno"><g class="cartel-show" tabindex="-1" role="button" aria-label="Entrar a la cena con espectáculo">
+  <rect x="820" y="716" width="200" height="52" rx="12" fill="#12003e" stroke="#ffd166" stroke-width="3"/>
+  <text x="920" y="753" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="34" letter-spacing="2" fill="#fff">CENA Y SHOW</text>
+  ${Array.from({ length: 22 }, (_, i) => `<circle cx="${830 + (i % 11) * 18}" cy="${i < 11 ? 716 : 768}" r="4" fill="#ffd166"><animate attributeName="opacity" values="1;.2;1" dur=".95s" begin="-${(i % 2) * .475}s" repeatCount="indefinite"/></circle>`).join('')}
+</g></g>`;
+svg.innerHTML = s;
+
+/* ---------- camara ---------- */
+const BASE = [0, -165, 1360, 1179];
+let vista = BASE.slice(), anim, actual = null;
+const fijar = v => { vista = v; svg.setAttribute('viewBox', v.join(' ')); };
+function volar(destino) {
+  cancelAnimationFrame(anim);
+  if (UI.quieto) return fijar(destino);
+  const desde = vista.slice(), t0 = performance.now();
+  (function paso(t) { let k = Math.min(1, Math.max(0, (t - t0) / 900)); k = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k+2, 3)/2; fijar(desde.map((v, i) => v + (destino[i] - v) * k)); if (k < 1) anim = requestAnimationFrame(paso); })(t0);
+}
+function mirar(i) {
+  const h = E.H[i], movil = innerWidth <= 760, ancho = svg.clientWidth, alto = svg.clientHeight;
+  actual = i; if (movil) esc.scrollLeft = 0;
+  const visible = movil ? esc.clientWidth : ancho;
+  const k = Math.min((alto * (movil ? .5 : .7)) / h.h, (visible * (movil ? .7 : .45)) / h.w);
+  const cx = movil ? visible / 2 : (ancho - 360) / 2, cy = movil ? alto * .36 : alto / 2;
+  volar([h.x + h.w/2 - cx / k, h.y + h.h/2 - cy / k, ancho / k, alto / k]);
+  const d = PV.info(h.id);
+  cartel.querySelector('h2').textContent = d.titulo; cartel.querySelector('p').textContent = d.texto;
+  const a = cartel.querySelector('.cta'); a.textContent = d.cta; a.href = d.enlace;
+  cartel.classList.add('abierto'); esc.classList.add('zoom');
+}
+function salir() { actual = null; volar(BASE); cartel.classList.remove('abierto'); esc.classList.remove('zoom'); UI.centrar(); }
+cartel.querySelector('.volver').onclick = salir;
+
+/* ---------- dia y noche ---------- */
+const MOMENTOS = {
+  dia:   { sub: 'De día, entra por la puerta negra: la charanga está montada', boton: '🎺 Entrar a la comida' },
+  noche: { sub: 'De noche se encienden las luces: entra por la puerta de la derecha', boton: '🎭 Entrar al show' }
+};
+const bEntrar = document.querySelector('.entrar'), showCartel = svg.querySelector('.cartel-show'), portonShow = svg.querySelector('.puerta-show'), puerta = svg.querySelector('.puerta-terraza');
+let momento = 'dia';
+function poner(m, animar = true) {
+  momento = m; MUSICA.estilo(m);
+  esc.classList.toggle('noche', m === 'noche');
+  if (animar && !UI.quieto) { esc.classList.remove('cambiando'); void esc.offsetWidth; esc.classList.add('cambiando'); }
+  document.querySelector('.titular p').textContent = MOMENTOS[m].sub;
+  bEntrar.textContent = MOMENTOS[m].boton;
+  document.querySelectorAll('.momento button').forEach(b => b.setAttribute('aria-pressed', b.dataset.momento === m));
+  portonShow.setAttribute('tabindex', m === 'noche' ? '0' : '-1');
+  puerta.setAttribute('tabindex', m === 'dia' ? '0' : '-1');
+}
+document.querySelectorAll('.momento button').forEach(b => b.onclick = () => { if (actual !== null) salir(); poner(b.dataset.momento); });
+
+/* ---------- musica ---------- */
+const botones = [...document.querySelectorAll('.sonido')];
+function pintarSonido() { botones.forEach(b => { const corto = b.classList.contains('suave'); b.textContent = MUSICA.activa ? (corto ? '🔇' : '🔇 Quitar música') : (corto ? '🔊' : '🔊 Poner música'); b.setAttribute('aria-label', MUSICA.activa ? 'Quitar música' : 'Poner música'); }); }
+let silenciada = false;
+botones.forEach(b => b.onclick = () => { if (MUSICA.activa) { MUSICA.apagar(); silenciada = true; } else { MUSICA.encender(); silenciada = false; } pintarSonido(); });
+
+/* ---------- entrar a las escenas ---------- */
+const ESCENAS = {
+  dia:   { capa: document.getElementById('terraza'), dibujo: () => TERRAZA.svg(), x: 78, y: 872, foco: 420 },
+  noche: { capa: document.getElementById('salon'), dibujo: () => SALON.svg(), x: 920, y: 850 }
+};
+let abierta = null, espera = null;
+function entrar(m = momento) {
+  if (abierta || espera) return;
+  if (m !== momento) poner(m);
+  const e = ESCENAS[m], lienzo = e.capa.querySelector('svg');
+  if (!silenciada) { MUSICA.dentro(true); MUSICA.encender(); pintarSonido(); }
+  cartel.classList.remove('abierto'); esc.classList.add('zoom'); actual = null;
+  scrollTo(0, 0); esc.scrollLeft = 0;
+  const h = 190, ancho = h * svg.clientWidth / svg.clientHeight;
+  volar([e.x - (innerWidth <= 760 ? esc.clientWidth / 2 * h / svg.clientHeight : ancho / 2), e.y - h / 2, ancho, h]);
+  espera = setTimeout(() => {
+    espera = null; abierta = e;
+    if (!lienzo.firstChild) lienzo.innerHTML = e.dibujo();
+    UI.quieto ? lienzo.pauseAnimations() : lienzo.unpauseAnimations();
+    e.capa.classList.add('abierta'); svg.pauseAnimations();
+    document.body.style.overflow = 'hidden';
+    const v = e.capa.querySelector('.vista'); const ancho = parseFloat(getComputedStyle(lienzo).width), escala = Math.max(ancho / 1600, v.clientHeight / 900);
+    /* centrada; en movil la terraza arranca en la barraca y la charanga */
+    v.scrollLeft = Math.max(0, e.foco && innerWidth <= 760 ? (ancho - 1600 * escala) / 2 + e.foco * escala - v.clientWidth / 2 : (ancho - v.clientWidth) / 2);
+    e.capa.querySelector('.salir').focus({ preventScroll: true });
+    history.pushState({ dentro: true }, '', '#' + e.capa.id);
+  }, UI.quieto ? 0 : 750);
+}
+function volverACalle() {
+  clearTimeout(espera); espera = null;
+  const e = abierta; abierta = null;
+  if (e) { e.capa.classList.remove('abierta'); setTimeout(() => { if (abierta !== e) e.capa.querySelector('svg').pauseAnimations(); }, 600); }
+  document.body.style.overflow = '';
+  if (!UI.quieto) svg.unpauseAnimations();
+  MUSICA.dentro(false); salir();
+}
+const cerrar = () => history.state && history.state.dentro ? history.back() : volverACalle();
+addEventListener('popstate', () => { if (abierta) volverACalle(); });
+document.querySelectorAll('.salir').forEach(b => b.onclick = cerrar);
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (abierta) cerrar(); else if (actual !== null) salir(); });
+const activar = (nodo, fn) => { nodo.addEventListener('click', fn); nodo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
+activar(puerta, () => entrar('dia'));
+activar(showCartel, () => entrar('noche'));
+activar(portonShow, () => entrar('noche'));
+bEntrar.onclick = () => entrar();
+if (location.hash) history.replaceState(null, '', location.pathname);
+
+UI.init(0, { chips: [
+  ['Comida con charanga y tardeo', () => entrar('dia')],
+  ['Cena con espectáculo', () => entrar('noche')],
+  ['Despedida de soltera', () => UI.abrir('soltera')],
+  ['Despedida de soltero', () => UI.abrir('soltero')],
+  ['Cumpleaños para adultos', () => UI.abrir('cumple')],
+  ['Comidas y cenas de empresa', () => UI.abrir('empresa')]
+] });
+poner('dia', false);
+addEventListener('resize', () => actual === null ? fijar(BASE.slice()) : mirar(actual));
+fijar(BASE.slice());
+const huecos = [...svg.querySelectorAll('[data-id]')];
+huecos.forEach(g => UI.ventana(g, g.dataset.id, () => mirar(+g.dataset.i)));
+huecos.forEach((g, i) => setTimeout(() => g.classList.add('on'), UI.quieto ? 0 : 700 + i * 400));
+
+/* la portada cambia sola de dia a noche hasta que el visitante toca algo */
+let tocado = false;
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => tocado = true, { once: true }));
+if (!UI.quieto) setInterval(() => { if (!tocado && !abierta && !espera && actual === null && !document.hidden && scrollY < 200) poner(momento === 'dia' ? 'noche' : 'dia'); }, 11000);
+
+/* ---------- ventanas de las plantas 1 y 2 al ritmo ---------- */
+const COLORES = ['#e91e8c', '#00c4b4', '#ffb703', '#8338ec', '#ff5c35', '#2b9bff'];
+const luces = [...svg.querySelectorAll('.luz-ventana')]
+  .sort((a, b) => a.dataset.planta - b.dataset.planta || a.dataset.x - b.dataset.x)
+  .map((g, i) => ({ col: i % 7, planta: +g.dataset.planta, color: g.querySelector('.color'), brillo: g.querySelector('.brillo'), barras: [...g.querySelectorAll('.barra')], y: +g.querySelector('.color').getAttribute('y'), h: +g.querySelector('.color').getAttribute('height') }));
+const ruido = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+function latido() {
+  requestAnimationFrame(latido);
+  if (abierta) return;
+  const { n, fase } = MUSICA.pulso(), golpe = Math.pow(1 - fase, 2), figura = Math.floor(n / 16) % 4;
+  luces.forEach((v, i) => {
+    let fuerza, tono;
+    if (figura === 0) { fuerza = (v.col + v.planta + n) % 2 ? .35 + .65 * golpe : .25; tono = n + v.col; }
+    else if (figura === 1) { fuerza = v.col === n % 7 ? 1 : v.col === (n + 6) % 7 ? .6 : .25; tono = n; }
+    else if (figura === 2) { fuerza = .25 + .75 * golpe; tono = Math.floor(n / 2) + v.planta * 2; }
+    else { fuerza = v.planta % 2 === n % 2 ? .35 + .65 * golpe : .25; tono = v.col + Math.floor(n / 4); }
+    v.color.setAttribute('fill', COLORES[tono % COLORES.length]);
+    v.color.setAttribute('opacity', (.62 + .38 * fuerza).toFixed(2));
+    v.brillo.setAttribute('opacity', fuerza.toFixed(2));
+    v.barras.forEach((b, k) => b.setAttribute('y', (v.y + v.h - 6 - v.h * .55 * ruido(n * 4 + k, i) * (.3 + .7 * golpe)).toFixed(1)));
+  });
+}
+if (UI.quieto) luces.forEach((v, i) => { v.color.setAttribute('fill', COLORES[i % 6]); v.barras.forEach(b => b.setAttribute('opacity', 0)); });
+else latido();
+</script>
+</body>
+</html>

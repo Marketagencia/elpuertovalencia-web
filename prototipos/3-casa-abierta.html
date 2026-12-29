@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="comun/estilo.css">
+<title>Prueba 3 · La casa abierta</title>
+<style>
+body{background:#140b36}
+.escenario{background:radial-gradient(120% 90% at 50% 100%,#6a2f7a 0%,#2b1a63 45%,#0d0830 100%)}
+.lienzo{perspective:2200px}
+.lienzo>svg{position:absolute;inset:0}
+.puerta{transition:transform 1.5s cubic-bezier(.65,0,.25,1),opacity .5s .9s;cursor:pointer}
+.puerta.i{clip-path:inset(-20% 50% 0 -20%)}.puerta.d{clip-path:inset(-20% -20% 0 50%)}
+.abierta .puerta{opacity:0;pointer-events:none}
+.abierta .puerta.i{transform:translateX(-34%) rotateY(-70deg)}
+.abierta .puerta.d{transform:translateX(34%) rotateY(70deg)}
+.interior{opacity:0;transition:opacity .6s}.abierta .interior{opacity:1}
+.cerrada .interior{pointer-events:none;visibility:hidden}
+.titular{transition:opacity .4s}.abierta .titular{opacity:0}
+
+</style>
+</head>
+<body>
+<main class="escenario cerrada">
+  <div class="titular"><h1>¿Qué pasa <em>ahí dentro?</em></h1><p>Abre la casa y recórrela planta por planta</p></div>
+  <div class="lienzo"><svg class="interior"></svg><svg class="puerta i" aria-hidden="true"></svg><svg class="puerta d" aria-hidden="true"></svg></div>
+  <div class="esquina"><button class="boton" id="abrir">🚪 Abrir la casa</button></div>
+</main>
+<script src="comun/equipo.js"></script>
+<script src="comun/escenas.js"></script>
+<script src="comun/edificio.js"></script>
+<script src="comun/ui.js"></script>
+<script>
+const E = EDIFICIO, esc = document.querySelector('.escenario'), boton = document.getElementById('abrir');
+const interior = document.querySelector('.interior'), puertas = [...document.querySelectorAll('.puerta')];
+const VB = '0 0 1360 960';
+[interior, ...puertas].forEach(s => { s.setAttribute('viewBox', VB); s.setAttribute('preserveAspectRatio', 'xMidYMax meet'); });
+
+/* fachada cerrada */
+let f = E.fachada();
+E.H.forEach((h, i) => { f += `<clipPath id="p${i}"><path d="${E.silueta(h)}"/></clipPath><g clip-path="url(#p${i})">${PV.hueco(h.id, h.x, h.y, h.w, h.h)}</g>`; });
+f += E.delante();
+puertas[0].innerHTML = f;
+puertas[1].innerHTML = f.replace(/id="p(\d+)"/g, 'id="q$1"').replace(/url\(#p(\d+)\)/g, 'url(#q$1)');
+
+/* interior: azotea + tres plantas, tres estancias por planta */
+const PLANTAS = [['tardeo','terraza','trompeta'], ['soltera','dj','soltero'], ['cumple','espectaculo','empresa'], ['cocina','bienvenida','barra']];
+const X0 = 170, ANCHO = 1020, AH = 190, Y = [85, 297, 511, 725];
+let s = `<rect x="${X0-24}" y="${Y[1]-14}" width="${ANCHO+48}" height="${935-Y[1]+14}" rx="6" fill="#e9e1cc"/>
+<path d="M${X0-24},${Y[1]-14}h${ANCHO+48}" stroke="#2f6fb3" stroke-width="10" stroke-dasharray="18 8"/>
+<rect x="${X0-40}" y="935" width="${ANCHO+80}" height="25" fill="#414a55"/>`;
+PLANTAS.forEach((fila, p) => fila.forEach((id, c) => {
+  const x = X0 + c * (ANCHO/3) + 5, w = ANCHO/3 - 10, y = Y[p], h = AH, t = PV.info(id).titulo;
+  s += `<g data-id="${id}"><clipPath id="r${p}${c}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${p?4:14}"/></clipPath>
+    <g clip-path="url(#r${p}${c})">${PV.hueco(id, x, y, w, h, {sala:true})}
+      <rect x="${x}" y="${y+h-14}" width="${w}" height="14" fill="#8a5a3b" opacity="${p?.55:.85}"/></g>
+    <rect x="${x+w/2-t.length*4.6-12}" y="${y+h-13}" width="${t.length*9.2+24}" height="24" rx="12" fill="#fff"/>
+    <text x="${x+w/2}" y="${y+h+4}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#12003e">${t}</text>
+    <rect class="marco" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/></g>`;
+}));
+interior.innerHTML = s;
+UI.init(3);
+interior.querySelectorAll('[data-id]').forEach(g => UI.ventana(g, g.dataset.id));
+
+function alternar() {
+  const abierta = esc.classList.toggle('abierta');
+  if (abierta) esc.classList.remove('cerrada'); else setTimeout(() => { if (!esc.classList.contains('abierta')) esc.classList.add('cerrada'); }, 700);
+  boton.textContent = abierta ? '↩︎ Cerrar la casa' : '🚪 Abrir la casa';
+}
+boton.onclick = alternar;
+puertas.forEach(p => p.onclick = alternar);
+</script>
+</body>
+</html>
