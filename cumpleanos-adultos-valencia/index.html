@@ -6,9 +6,15 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var v = 'denied';
+    try { if (localStorage.getItem('cookieConsent') === 'accepted') v = 'granted'; } catch (e) {}
+    gtag('consent', 'default', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+  })();
   gtag('js', new Date());
   gtag('config', 'AW-16708029936');
 </script>
+<script defer src="/medicion.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -810,7 +816,8 @@
         body: JSON.stringify(data)
       })
       .then(res => res.json())
-      .then(() => {
+      .then(respuesta => {
+        if (window.medirFormulario) medirFormulario(respuesta);
         btn.textContent = '✅ ¡Solicitud enviada! Te contactamos pronto';
         btn.style.background = '#2e7d32';
         form.reset();
@@ -891,11 +898,11 @@
 
     /* ---- COOKIES (RGPD) ---- */
     function acceptCookies() {
-      localStorage.setItem('cookieConsent', 'accepted');
+      localStorage.setItem('cookieConsent', 'accepted'); if (window.actualizarConsentimiento) actualizarConsentimiento(true);
       document.getElementById('cookie-banner').style.display = 'none';
     }
     function rejectCookies() {
-      localStorage.setItem('cookieConsent', 'rejected');
+      localStorage.setItem('cookieConsent', 'rejected'); if (window.actualizarConsentimiento) actualizarConsentimiento(false);
       document.getElementById('cookie-banner').style.display = 'none';
     }
     if (!localStorage.getItem('cookieConsent')) {
