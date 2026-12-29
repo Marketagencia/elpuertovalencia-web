@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="comun/estilo.css">
+<link rel="stylesheet" href="../portada/comun/estilo.css">
 <title>Prueba 2 · Cuento ilustrado</title>
 <style>
 body{background:#8fd3f4}
@@ -31,10 +31,10 @@ body{background:#8fd3f4}
   <div class="lienzo"><svg preserveAspectRatio="xMidYMid meet" overflow="visible"></svg></div>
   <aside class="cartel" aria-live="polite"><h2></h2><p></p><div class="acciones"><a class="boton cta" href="#"></a><button class="boton claro sig">Siguiente ventana ›</button><button class="boton claro volver">Volver a la calle</button></div></aside>
 </main>
-<script src="comun/equipo.js"></script>
-<script src="comun/escenas.js"></script>
-<script src="comun/edificio.js"></script>
-<script src="comun/ui.js"></script>
+<script src="../portada/comun/equipo.js"></script>
+<script src="../portada/comun/escenas.js"></script>
+<script src="../portada/comun/edificio.js"></script>
+<script src="../portada/comun/ui.js"></script>
 <script>
 const svg = document.querySelector('.lienzo svg'), E = EDIFICIO, esc = document.querySelector('.escenario'), cartel = document.querySelector('.cartel');
 const nube = (x, y, k, d) => `<g><animateTransform attributeName="transform" type="translate" from="-500 0" to="1900 0" dur="${d}s" begin="-${x}s" repeatCount="indefinite"/><g transform="translate(0 ${y}) scale(${k})" fill="#fff" opacity=".92"><ellipse rx="70" ry="24"/><circle cx="-20" cy="-18" r="28"/><circle cx="24" cy="-12" r="22"/></g></g>`;

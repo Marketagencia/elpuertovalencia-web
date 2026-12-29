@@ -258,7 +258,7 @@
     soltera:     ['Despedida de soltera', 'Velo, banda y brindis: la novia manda y nosotros ponemos la fiesta.', 'Ver despedidas de soltera', '../despedida-de-soltera-valencia/'],
     soltero:     ['Despedida de soltero', 'La última gran juerga del novio, con su corona y todo su grupo.', 'Ver despedidas de soltero', '../despedida-de-soltero-valencia/'],
     cumple:      ['Cumpleaños para adultos', 'Sopla las velas a lo grande. La tarta la traéis o la ponemos nosotros.', 'Ver cumpleaños', '../cumpleanos-adultos-valencia/'],
-    terraza:     ['La terraza', 'Brindis junto a la Marina de Valencia.', 'Reservar fecha', '../index.html#contacto'],
+    terraza:     ['La terraza', 'Brindis junto a la Marina de Valencia.', 'Reservar fecha', '../#contacto'],
     dj:          ['DJ', 'La música sigue cuando se recogen los platos.', 'Ver cena con espectáculo', CENA],
     juegos:      ['Juegos y animación', 'Nadie se queda sentado: juegos, baile y mucha guasa.', 'Ver cena con espectáculo', CENA],
     empresa:     ['Comidas y cenas de empresa', 'El equipo alrededor de la mesa, y después lo que surja.', 'Ver eventos de empresa', '../comidas-de-empresa/'],
@@ -267,10 +267,10 @@
     bombo:       ['¡Que suene el bombo!', 'La charanga se mete entre las mesas y se acabó estar sentado.', 'Ver comida con charanga', COMIDA],
     espectaculo: ['Cena con espectáculo', 'Show de música, juegos y baile mientras cenáis. 39€ por persona.', 'Ver cena con espectáculo', CENA],
     tardeo:      ['Tardeo', 'Copas, música y el sol cayendo sobre el puerto.', 'Ver comida con charanga', COMIDA],
-    baile:       ['La pista', 'Aquí se viene a bailar.', 'Reservar fecha', '../index.html#contacto'],
-    barra:       ['La barra', 'Barra libre hasta el postre y bono copas después.', 'Reservar fecha', '../index.html#contacto'],
-    sala:        ['Nuestro equipo de sala', 'Los que hacen que no os falte de nada.', 'Reservar fecha', '../index.html#contacto'],
-    bienvenida:  ['Pasad, pasad', 'Os recibe el boss. Contadnos qué celebráis y para cuántos sois.', 'Reservar fecha', '../index.html#contacto']
+    baile:       ['La pista', 'Aquí se viene a bailar.', 'Reservar fecha', '../#contacto'],
+    barra:       ['La barra', 'Barra libre hasta el postre y bono copas después.', 'Reservar fecha', '../#contacto'],
+    sala:        ['Nuestro equipo de sala', 'Los que hacen que no os falte de nada.', 'Reservar fecha', '../#contacto'],
+    bienvenida:  ['Pasad, pasad', 'Os recibe el boss. Contadnos qué celebráis y para cuántos sois.', 'Reservar fecha', '../#contacto']
   };
 
   window.PV = {

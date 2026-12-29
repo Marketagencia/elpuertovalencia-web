@@ -32,7 +32,7 @@
 
   function init(prueba, opciones = {}) {
     const n = ['1-foto-viva.html', '2-cuento.html', '3-casa-abierta.html'], t = ['Foto viva', 'Cuento', 'Casa abierta'];
-    document.body.prepend(el('header', `<a href="index.html"><img src="../logo.png" alt="El Puerto Valencia"></a><nav class="pruebas">${!prueba ? '' : n.map((h, i) => `<a href="${h}"${i + 1 === prueba ? ' aria-current="page"' : ''}>${i + 1}<span class="nombre"> · ${t[i]}</span></a>`).join('')}</nav><a class="boton" href="../index.html#contacto">Reservar</a>`, 'barra-sup'));
+    document.body.prepend(el('header', `<a href="${prueba ? 'index.html' : '../'}"><img src="../logo.png" alt="El Puerto Valencia"></a><nav class="pruebas">${!prueba ? '' : n.map((h, i) => `<a href="${h}"${i + 1 === prueba ? ' aria-current="page"' : ''}>${i + 1}<span class="nombre"> · ${t[i]}</span></a>`).join('')}</nav><a class="boton" href="../#contacto">Reservar</a>`, 'barra-sup'));
     const lista = el('section', '<h2>¿Qué venís a celebrar?</h2>', 'ambientes');
     (opciones.chips || PV.ids.map(id => [PV.info(id).titulo, () => abrir(id)])).forEach(([texto, accion]) => { const b = el('button', texto); b.onclick = accion; lista.append(b); });
     document.body.append(lista);

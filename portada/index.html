@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="comun/estilo.css">
-<title>Portada · El Puerto Valencia</title>
+<link rel="stylesheet" href="comun/estilo.css?v=1">
+<base target="_top">
+<title>Restaurante Puerto Valencia</title>
+<script>if (self !== top) document.documentElement.classList.add('incrustada');</script>
 <style>
 body{background:#8fd3f4}
 .escenario{background:#8fd3f4;transition:background 2.4s}
@@ -78,6 +80,17 @@ body{background:#8fd3f4}
   .momento button{font-size:.8rem;padding:8px 12px}
   .esquina{margin-top:0}
 }
+
+/* dentro de la pagina de inicio: solo el edificio, a toda la altura del marco */
+.incrustada .barra-sup,.incrustada .ambientes{display:none}
+.incrustada .escenario{height:100vh;min-height:0;overflow-y:hidden}
+/* sitio para los botones flotantes de WhatsApp y Llamar de la pagina */
+@media (min-width:761px){.incrustada .esquina{right:190px}}
+@media (max-width:760px){
+  .incrustada .lienzo{height:calc(100vh - 165px);width:calc((100vh - 165px) * 1.17);min-width:100vw;margin-bottom:165px}
+  .incrustada .momento{position:fixed;left:calc(50% - 150px);bottom:116px;margin:0}
+  .incrustada .esquina{position:fixed;left:8px;right:auto;bottom:12px;width:auto;margin:0;padding:0;flex-direction:column;align-items:flex-start}
+}
 </style>
 </head>
 <body>
@@ -119,13 +132,13 @@ body{background:#8fd3f4}
   </div>
 </div>
 
-<script src="comun/equipo.js"></script>
-<script src="comun/escenas.js"></script>
-<script src="comun/edificio.js"></script>
-<script src="comun/ui.js"></script>
-<script src="comun/musica.js"></script>
-<script src="comun/terraza.js"></script>
-<script src="comun/salon.js"></script>
+<script src="comun/equipo.js?v=1"></script>
+<script src="comun/escenas.js?v=1"></script>
+<script src="comun/edificio.js?v=1"></script>
+<script src="comun/ui.js?v=1"></script>
+<script src="comun/musica.js?v=1"></script>
+<script src="comun/terraza.js?v=1"></script>
+<script src="comun/salon.js?v=1"></script>
 <script>
 const svg = document.querySelector('.lienzo svg'), E = EDIFICIO, esc = document.querySelector('.escenario'), cartel = document.querySelector('.cartel');
 const arriba = h => h.y < 700;           /* plantas 1 y 2: solo luces al ritmo */
@@ -284,6 +297,7 @@ function entrar(m = momento) {
   if (m !== momento) poner(m);
   const e = ESCENAS[m], lienzo = e.capa.querySelector('svg');
   if (!silenciada) { MUSICA.dentro(true); MUSICA.encender(); pintarSonido(); }
+  if (self !== top) parent.scrollTo({ top: 0, behavior: 'smooth' });
   cartel.classList.remove('abierto'); esc.classList.add('zoom'); actual = null;
   scrollTo(0, 0); esc.scrollLeft = 0;
   const h = 190, ancho = h * svg.clientWidth / svg.clientHeight;
@@ -338,7 +352,20 @@ huecos.forEach((g, i) => setTimeout(() => g.classList.add('on'), UI.quieto ? 0 :
 /* la portada cambia sola de dia a noche hasta que el visitante toca algo */
 let tocado = false;
 ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => tocado = true, { once: true }));
-if (!UI.quieto) setInterval(() => { if (!tocado && !abierta && !espera && actual === null && !document.hidden && scrollY < 200) poner(momento === 'dia' ? 'noche' : 'dia'); }, 11000);
+if (!UI.quieto) setInterval(() => { if (!tocado && visible && !abierta && !espera && actual === null && !document.hidden && scrollY < 200) poner(momento === 'dia' ? 'noche' : 'dia'); }, 11000);
+
+/* ---------- dentro de la pagina de inicio ---------- */
+let visible = true;
+if ('IntersectionObserver' in window) new IntersectionObserver(([x]) => {
+  visible = x.isIntersecting;
+  if (!visible) { svg.pauseAnimations(); if (MUSICA.activa) { MUSICA.apagar(); pintarSonido(); } }
+  else if (!abierta && !UI.quieto) svg.unpauseAnimations();
+}).observe(esc);
+/* "Reservar" baja al formulario de la propia pagina, sin recargarla */
+if (self !== top) document.addEventListener('click', e => {
+  const a = e.target.closest('a[href$="#contacto"]'), destino = a && parent.document.getElementById('contacto');
+  if (destino) { e.preventDefault(); if (abierta) volverACalle(); destino.scrollIntoView({ behavior: 'smooth' }); }
+});
 
 /* ---------- ventanas de las plantas 1 y 2 al ritmo ---------- */
 const COLORES = ['#e91e8c', '#00c4b4', '#ffb703', '#8338ec', '#ff5c35', '#2b9bff'];
@@ -348,7 +375,7 @@ const luces = [...svg.querySelectorAll('.luz-ventana')]
 const ruido = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
 function latido() {
   requestAnimationFrame(latido);
-  if (abierta) return;
+  if (abierta || !visible) return;
   const { n, fase } = MUSICA.pulso(), golpe = Math.pow(1 - fase, 2), figura = Math.floor(n / 16) % 4;
   luces.forEach((v, i) => {
     let fuerza, tono;
