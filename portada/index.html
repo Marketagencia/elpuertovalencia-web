@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="comun/estilo.css?v=8">
+<link rel="stylesheet" href="comun/estilo.css?v=9">
 <base target="_top">
 <title>Restaurante Puerto Valencia</title>
 <script>if (self !== top) document.documentElement.classList.add('incrustada');</script>
@@ -71,10 +71,14 @@ body{background:#8fd3f4}
 .rotulo p{color:#444;margin:8px 0 4px;line-height:1.5;font-size:.95rem}
 .rotulo .etiqueta{display:inline-block;background:#ffd166;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.82rem;margin:4px 0 14px}
 .rotulo .acciones{display:flex;flex-wrap:wrap;gap:8px}
+.rotulo .corto{display:none}
 .boton.suave{background:#f4f0ff;border:1px solid #d9d0f5;color:#12003e}
 @media (max-width:760px){
   .cartel{position:fixed;top:auto;right:10px;left:10px;bottom:10px;width:auto;transform:translateY(30px)}.cartel.abierto{transform:none}
-  .rotulo{top:auto;bottom:10px;left:10px;right:10px;max-width:none;padding:14px 16px}.rotulo h2{font-size:1.6rem}.rotulo p{display:none}.rotulo .boton{padding:9px 14px;font-size:.82rem}
+  .rotulo{top:8px;left:8px;right:8px;max-width:none;padding:8px 10px;border-radius:14px}
+  .rotulo h2{display:inline;font-size:1.15rem}.rotulo p{display:none}.rotulo .etiqueta{margin:0 0 6px 8px;padding:1px 8px;font-size:.72rem;vertical-align:2px}
+  .rotulo .acciones{flex-wrap:nowrap;gap:5px}.rotulo .boton{display:flex;align-items:center;padding:7px 10px;font-size:.78rem;white-space:nowrap}
+  .rotulo .largo{display:none}.rotulo .corto{display:inline}
   .lienzo{margin-bottom:118px}                                  /* sitio para los botones bajo el edificio */
   .momento{position:sticky;left:calc(50vw - 150px);bottom:64px;width:300px;justify-content:center;margin-top:-108px}
   .momento button{font-size:.8rem;padding:8px 12px}
@@ -87,7 +91,7 @@ body{background:#8fd3f4}
 /* sitio para los botones flotantes de WhatsApp y Llamar de la pagina */
 @media (min-width:761px){.incrustada .esquina{right:190px}}
 @media (max-width:760px){
-  .incrustada .rotulo,.incrustada .cartel{bottom:118px}   /* por encima de WhatsApp y Llamar */
+  .incrustada .cartel{bottom:118px}                       /* por encima de WhatsApp y Llamar */
   .incrustada .lienzo{height:calc(100vh - 165px);width:calc((100vh - 165px) * 1.17);min-width:100vw;margin-bottom:165px}
   .incrustada .momento{position:fixed;left:calc(50% - 150px);bottom:116px;margin:0}
   .incrustada .esquina{position:fixed;left:8px;right:auto;bottom:12px;width:auto;margin:0;padding:0;flex-direction:column;align-items:flex-start}
@@ -108,12 +112,12 @@ body{background:#8fd3f4}
   <div class="rotulo">
     <h2>Comida con charanga y tardeo</h2>
     <p>Con la charanga tocando entre las mesas, DJ y tardeo hasta las 20h. De abril a octubre, dentro o en la terraza. De noviembre a marzo, dentro.</p>
-    <span class="etiqueta">36€ por persona · Terraza de abril a octubre</span>
+    <span class="etiqueta">36€<span class="largo"> por persona · Terraza de abril a octubre</span><span class="corto">/persona</span></span>
     <div class="acciones">
-      <a class="boton" href="../restaurante-despedidas-comida/">Ver el plan y el menú</a>
+      <a class="boton" href="../restaurante-despedidas-comida/">Ver <span class="largo">el plan y el </span>menú</a>
       <a class="boton wa" target="_blank" rel="noopener" href="https://wa.me/34644044860?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20comida%20con%20charanga">WhatsApp</a>
       <button class="boton suave sonido">🔊</button>
-      <button class="boton suave salir">Volver a la calle</button>
+      <button class="boton suave salir" aria-label="Volver a la calle"><span class="largo">Volver a la calle</span><span class="corto">✕ Salir</span></button>
     </div>
   </div>
 </div>
@@ -123,24 +127,24 @@ body{background:#8fd3f4}
   <div class="rotulo">
     <h2>Cena con espectáculo</h2>
     <p>Menú con barra libre hasta el postre, show de música, juegos y baile, DJ y bono copas.</p>
-    <span class="etiqueta">39€ por persona</span>
+    <span class="etiqueta">39€<span class="largo"> por persona</span><span class="corto">/persona</span></span>
     <div class="acciones">
-      <a class="boton" href="../restaurante-despedidas-cena-espectaculo-valencia/">Ver el plan y el menú</a>
+      <a class="boton" href="../restaurante-despedidas-cena-espectaculo-valencia/">Ver <span class="largo">el plan y el </span>menú</a>
       <a class="boton wa" target="_blank" rel="noopener" href="https://wa.me/34644044860?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20cena%20con%20espect%C3%A1culo">WhatsApp</a>
       <button class="boton suave sonido">🔊</button>
-      <button class="boton suave salir">Volver a la calle</button>
+      <button class="boton suave salir" aria-label="Volver a la calle"><span class="largo">Volver a la calle</span><span class="corto">✕ Salir</span></button>
     </div>
   </div>
 </div>
 
-<script src="comun/equipo.js?v=8"></script>
-<script src="comun/escenas.js?v=8"></script>
-<script src="comun/edificio.js?v=8"></script>
-<script src="comun/ui.js?v=8"></script>
-<script src="comun/musica.js?v=8"></script>
-<script src="comun/terraza.js?v=8"></script>
+<script src="comun/equipo.js?v=9"></script>
+<script src="comun/escenas.js?v=9"></script>
+<script src="comun/edificio.js?v=9"></script>
+<script src="comun/ui.js?v=9"></script>
+<script src="comun/musica.js?v=9"></script>
+<script src="comun/terraza.js?v=9"></script>
 <script src="comun/palomas.js?v=3"></script>
-<script src="comun/salon.js?v=8"></script>
+<script src="comun/salon.js?v=9"></script>
 <script>
 const svg = document.querySelector('.lienzo svg'), E = EDIFICIO, esc = document.querySelector('.escenario'), cartel = document.querySelector('.cartel');
 const arriba = h => h.y < 700;           /* plantas 1 y 2: solo luces al ritmo */
@@ -280,7 +284,16 @@ function poner(m, animar = true) {
   portonShow.setAttribute('tabindex', m === 'noche' ? '0' : '-1');
   puerta.setAttribute('tabindex', m === 'dia' ? '0' : '-1');
 }
-document.querySelectorAll('.momento button').forEach(b => b.onclick = () => { if (actual !== null) salir(); poner(b.dataset.momento); });
+/* en el movil la calle no cabe entera: al elegir dia o noche, se desplaza hasta su puerta */
+const PUERTAS = { dia: 78, noche: 920 };   /* centro de cada puerta, en coordenadas del edificio */
+function enfocar(m) {
+  if (esc.scrollWidth <= esc.clientWidth) return;   /* en el ordenador ya se ve todo */
+  const escala = Math.min(svg.clientWidth / BASE[2], svg.clientHeight / BASE[3]);
+  const inicio = svg.getBoundingClientRect().left - esc.getBoundingClientRect().left + esc.scrollLeft;
+  const x = inicio + (svg.clientWidth - BASE[2] * escala) / 2 + (PUERTAS[m] - BASE[0]) * escala;
+  esc.scrollTo({ left: x - esc.clientWidth / 2, behavior: UI.quieto ? 'auto' : 'smooth' });
+}
+document.querySelectorAll('.momento button').forEach(b => b.onclick = () => { if (actual !== null) salir(); poner(b.dataset.momento); enfocar(b.dataset.momento); });
 
 /* ---------- musica ---------- */
 const botones = [...document.querySelectorAll('.sonido')];
@@ -307,7 +320,7 @@ function entrar(m = momento) {
   espera = setTimeout(() => {
     espera = null; abierta = e;
     if (!lienzo.firstChild) lienzo.innerHTML = e.dibujo();
-    UI.quieto ? lienzo.pauseAnimations() : lienzo.unpauseAnimations();
+    lienzo.unpauseAnimations();
     e.capa.classList.add('abierta'); svg.pauseAnimations();
     document.body.style.overflow = 'hidden';
     const v = e.capa.querySelector('.vista'); const ancho = parseFloat(getComputedStyle(lienzo).width), escala = Math.max(ancho / 1600, v.clientHeight / 900);
@@ -322,7 +335,7 @@ function volverACalle() {
   const e = abierta; abierta = null;
   if (e) { e.capa.classList.remove('abierta'); setTimeout(() => { if (abierta !== e) e.capa.querySelector('svg').pauseAnimations(); }, 600); }
   document.body.style.overflow = '';
-  if (!UI.quieto) svg.unpauseAnimations();
+  svg.unpauseAnimations();
   MUSICA.dentro(false); salir();
 }
 const cerrar = () => history.state && history.state.dentro ? history.back() : volverACalle();
@@ -361,7 +374,7 @@ let visible = true;
 if ('IntersectionObserver' in window) new IntersectionObserver(([x]) => {
   visible = x.isIntersecting;
   if (!visible) { svg.pauseAnimations(); if (MUSICA.activa) { MUSICA.apagar(); pintarSonido(); } }
-  else if (!abierta && !UI.quieto) svg.unpauseAnimations();
+  else if (!abierta) svg.unpauseAnimations();
 }).observe(esc);
 /* "Reservar" baja al formulario de la propia pagina, sin recargarla */
 if (self !== top) document.addEventListener('click', e => {
@@ -395,7 +408,7 @@ if (UI.quieto) luces.forEach((v, i) => { v.color.setAttribute('fill', COLORES[i 
 else latido();
 
 /* palomas: se quedan quietas si no se ve la calle */
-PALOMAS.init({ svg, quieto: UI.quieto, activo: () => !abierta && visible });
+PALOMAS.init({ svg, quieto: false, activo: () => !abierta && visible });
 </script>
 </body>
 </html>

@@ -44,7 +44,6 @@
     $('.ficha .ant').onclick = () => paso(-1);
     $('.ficha .sig').onclick = () => paso(1);
     addEventListener('keydown', e => { if (!velo.classList.contains('abierto')) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowLeft') paso(-1); if (e.key === 'ArrowRight') paso(1); });
-    if (quieto) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
   }
 
   /* en el movil el edificio se desplaza de lado: empezar centrado */

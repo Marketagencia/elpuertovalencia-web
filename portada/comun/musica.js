@@ -49,14 +49,18 @@
   }
   function ambiente() {
     if (!ctx) return;
-    filtro.frequency.setTargetAtTime(dentro ? 14000 : 750, ctx.currentTime, .25);
-    salida.gain.setTargetAtTime(dentro ? .5 : .3, ctx.currentTime, .25);
+    /* desde la calle suena apagada, pero sin quitar los medios: el altavoz de un movil no da graves */
+    filtro.frequency.setTargetAtTime(dentro ? 14000 : 2200, ctx.currentTime, .25);
+    salida.gain.setTargetAtTime(dentro ? 1 : .7, ctx.currentTime, .25);
   }
   function encender() {
+    /* iPhone: sin esto, el interruptor de silencio deja muda la musica generada */
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
       ctx = new AC();
-      salida = ctx.createGain(); salida.gain.value = .3; salida.connect(ctx.destination);
+      salida = ctx.createGain(); salida.gain.value = .7;
+      const tope = ctx.createDynamicsCompressor(); salida.connect(tope); tope.connect(ctx.destination);   /* que no sature al subir el volumen */
       filtro = ctx.createBiquadFilter(); filtro.type = 'lowpass'; filtro.connect(salida);
       ruido = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
       const d = ruido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
