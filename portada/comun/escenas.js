@@ -20,6 +20,15 @@
     baqueta: (x, y) => `<g transform="translate(${x} ${y})"><path d="M0,0L-11,9" stroke="#d9a86c" stroke-width="3"/><circle cx="-12" cy="10" r="4.5" fill="#fff"/></g>`,
     servilleta: (x, y) => `<g transform="translate(${x} ${y})"><g>${giro(0, 0, -30, 40, .48)}<path d="M0,0L-13,-16L-2,-21L6,-24L12,-9Z" fill="#fff"/></g></g>`,
     rasera: (x, y) => `<g transform="translate(${x} ${y})"><g>${giro(0, 0, -12, 12, .9)}<path d="M0,0L-22,26" stroke="#c9ced6" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="-24" cy="28" rx="8" ry="5" fill="#c9ced6" stroke="#7d8a96" transform="rotate(40 -24 28)"/></g></g>`,
+    abanico: (x, y) => {
+      let v = '', f = '';
+      [-62, -37, -12, 13, 38, 63].forEach((ang, i) => {
+        const t = ang * Math.PI / 180, px = n(Math.sin(t) * 34), py = n(-Math.cos(t) * 34), d = .34 + (i % 3) * .07;
+        v += `<path d="M0,0L${px},${py}" stroke="#d9a441" stroke-width="1.8"/>`;
+        f += `<g transform="translate(${px} ${py})"><circle r="11" fill="#ff9f1c" opacity=".28">${parpadeo('.18;.4;.18', d, i * .09)}</circle><path d="M-6,0Q-9,-10 0,-24Q2,-13 7,-10Q10,0 0,4Q-6,4 -6,0Z" fill="#ff6a00"><animate attributeName="d" values="M-6,0Q-9,-10 0,-24Q2,-13 7,-10Q10,0 0,4Q-6,4 -6,0Z;M-6,0Q-7,-12 5,-28Q3,-14 8,-8Q10,0 0,4Q-6,4 -6,0Z;M-6,0Q-9,-10 0,-24Q2,-13 7,-10Q10,0 0,4Q-6,4 -6,0Z" dur="${d}s" repeatCount="indefinite"/></path><path d="M-3,1Q-4,-6 1,-13Q6,-4 3,1Q0,4 -3,1Z" fill="#ffe066"/><circle cy="2" r="2.6" fill="#7ec8ff"/></g>`;
+      });
+      return `<g transform="translate(${x} ${y}) rotate(34) scale(1.5)"><path d="M-29,-16Q0,-44 29,-16M-18,-10Q0,-28 18,-10" fill="none" stroke="#d9a441" stroke-width="1.6"/>${v}<circle r="7" fill="none" stroke="#d9a441" stroke-width="2.5"/>${f}</g>`;
+    },
     coctelera: (x, y) => `<g transform="translate(${x} ${y}) rotate(25)"><path d="M-6,-16H6L5,6H-5Z" fill="#cfd6dd" stroke="#7d8a96"/><rect x="-4" y="-22" width="8" height="6" fill="#9aa5b0"/></g>`
   };
 
@@ -50,10 +59,15 @@
     if (peinado === 'coleta') detras += `<path d="M14,-100Q38,-100 30,-62Q24,-80 12,-86Z" fill="${pelo}"/>`;
     if (peinado === 'mono') detras += `<circle cy="-108" r="10" fill="${pelo}"/>`;
     if (peinado === 'rizado') for (let i = 0; i < 9; i++) { const t = Math.PI * (.95 + i * .1375); detras += `<circle cx="${n(Math.cos(t) * 20)}" cy="${n(-85 + Math.sin(t) * 20)}" r="9" fill="${pelo}"/>`; }
+    const rizos = lista => lista.map(([cx, cy, rr]) => `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${pelo}" stroke="#d9b45a" stroke-width="1"/>`).join('');
+    if (peinado === 'peluca') detras += rizos([[-27, -94, 14], [-18, -109, 14], [-2, -116, 15], [15, -112, 14], [27, -99, 14], [32, -83, 13], [-33, -80, 13], [-31, -65, 12], [30, -67, 12], [-22, -55, 10], [22, -56, 10]]);
+    if (peinado === 'coletaza') detras += `<path d="M-4,-106Q-40,-112 -36,-72Q-32,-48 -42,-14Q-24,-28 -22,-56Q-18,-84 -6,-94Z" fill="${pelo}"/><path d="M-28,-96Q-36,-70 -30,-48M-32,-44L-37,-24" stroke="#c9a268" stroke-width="1.6" fill="none"/>`;
     if (peinado === 'afro') detras += [[-24, -92, 12], [-16, -106, 12], [-3, -112, 13], [11, -110, 12], [22, -101, 12], [28, -88, 12], [-29, -79, 12], [-28, -65, 11], [28, -73, 12], [26, -59, 11], [-23, -54, 9], [21, -49, 8]].map(([cx, cy, rr]) => `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${pelo}"/>`).join('');
     if (a.includes('velo')) detras += `<path d="M-14,-102Q-48,-84 -38,-24L-16,-40ZM14,-102Q48,-84 38,-24L16,-40Z" fill="#fff" opacity=".88"/>`;
 
     if (peinado === 'afro') delante += [[-18, -92, 6], [-13, -100, 7.5], [-4, -103, 7.5], [6, -103, 7.5], [14, -99, 7], [19, -91, 5.5]].map(([cx, cy, rr]) => `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${pelo}"/>`).join('') + `<path d="M-12,-104q4,-3 7,1M3,-106q4,-3 7,1" stroke="#4a3a34" stroke-width="1.4" fill="none"/>`;
+    else if (peinado === 'peluca') delante += rizos([[-19, -94, 8], [-11, -104, 10], [2, -107, 11], [14, -102, 9], [20, -93, 6]]) + `<path d="M-14,-100Q0,-112 14,-99Q2,-104 -6,-92Q-3,-100 -14,-100Z" fill="#fdeeb8"/>`;
+    else if (peinado === 'coletaza') delante += `<path d="M-20,-83Q-23,-106 0,-106Q23,-106 20,-83Q16,-99 0,-99Q-16,-99 -20,-83Z" fill="${pelo}"/><path d="M-13,-100Q0,-106 13,-100" stroke="#c9a268" stroke-width="1.4" fill="none"/><circle cx="-10" cy="-106" r="5.5" fill="#e63963"/>`;
     else if (peinado === 'durag') delante += `<path d="M-21,-85Q-24,-109 0,-109Q24,-109 21,-85Q12,-95 0,-95Q-12,-95 -21,-85Z" fill="#17151a"/><path d="M-19,-92Q0,-103 19,-92M-2,-108Q3,-103 2,-96" stroke="#3b3742" stroke-width="1.5" fill="none"/>`;
     else if (peinado === 'jefe') {
       const canas = o.canas || pelo;
@@ -70,6 +84,7 @@
     if (o.ojos) cara += `<g fill="${o.ojos}"><circle cx="-7" cy="-83" r="2.3"/><circle cx="7" cy="-83" r="2.3"/></g><g fill="#14202a"><circle cx="-7" cy="-83" r="1.1"/><circle cx="7" cy="-83" r="1.1"/></g><path d="M-12,-89q5,-2.5 9,0M3,-89q4,-2.5 9,0" stroke="${pelo}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
     if (barba === 'canosa') cara = `<path d="M-19,-80Q-17,-60 0,-58Q17,-60 19,-80Q13,-70 8,-74Q0,-79 -8,-74Q-13,-70 -19,-80Z" fill="${o.canas || pelo}" opacity=".85"/>` + cara + `<path d="M-9,-74Q-4,-78 0,-76Q4,-78 9,-74" stroke="${o.canas || pelo}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
     if (barba === 'poblada') cara = `<path d="M-19,-83Q-20,-56 0,-52Q20,-56 19,-83Q14,-72 9,-77Q0,-81 -9,-77Q-14,-72 -19,-83Z" fill="${pelo}"/>` + cara + `<path d="M-10,-75Q-5,-79 0,-77Q5,-79 10,-75" stroke="${pelo}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    if (a.includes('maquillaje')) cara += `<path d="M-12,-87q5,-4 10,0M2,-87q5,-4 10,0" stroke="${o.sombra || '#8a5a86'}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6,-73Q-3,-76 0,-74Q3,-76 6,-73Q0,-65 -6,-73Z" fill="#c8102e"/>`;
     if (a.includes('aros')) cara += `<g fill="none" stroke="#e9b21e" stroke-width="2.4"><circle cx="-20" cy="-72" r="5"/><circle cx="20" cy="-72" r="5"/></g>`;
     if (o.mechas) delante += `<path d="M-19,-88Q-24,-70 -18,-52M19,-88Q24,-70 18,-52M-15,-95Q-20,-90 -21,-80" stroke="${o.mechas}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
     if (a.includes('sonrisa')) cara += `<path d="M-8,-74Q0,-64 8,-74Z" fill="#7a2230"/><path d="M-7,-73.5H7Q4,-70 0,-70Q-4,-70 -7,-73.5Z" fill="#fff"/>`;
@@ -112,7 +127,17 @@
     if (a.includes('chef')) torso += `<g fill="#999"><circle cx="-6" cy="-36" r="2"/><circle cx="6" cy="-36" r="2"/><circle cx="-6" cy="-22" r="2"/><circle cx="6" cy="-22" r="2"/></g>`;
     if (a.includes('banda')) torso += `<path d="M-20,-48L-10,-56L22,-10V4L14,2Z" fill="#ff3d9a"/><path d="M-15,-52L18,-4" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/>`;
 
+    const flecos = a.includes('flecos');
+    if (flecos) {
+      torso = `<path d="M-22,2L-21,-42Q-19,-59 0,-59Q19,-59 21,-42L22,2Z" fill="${piel}"/><path d="M-22,2L-19,-38Q-9,-42 -6,-59Q0,-50 6,-59Q9,-42 19,-38L22,2Z" fill="${ropa}"/>`;
+      let tiras = '';
+      for (let i = 0, fx = -23; fx <= 23; fx += 3.2, i++) tiras += `<path d="M${n(fx)},-8L${n(fx * 1.14)},${13 + (i % 2) * 5}" stroke="${ropa}" stroke-width="2.4" stroke-linecap="round"/>`;
+      for (let i = 0, fx = -18; fx <= 18; fx += 4, i++) tiras += `<path d="M${fx},-27L${n(fx * 1.08)},${-13 + (i % 2) * 3}" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.2"/>`;
+      torso += `<g>${giro(0, -12, -3, 3, ritmo, delay)}${tiras}</g>`;
+      [[-9, -34], [6, -40], [13, -24], [-14, -18], [1, -20], [9, -8], [-6, -46]].forEach(([cx, cy], i) => { torso += `<circle cx="${cx}" cy="${cy}" r="1.3" fill="#fff">${parpadeo('1;.15;1', .9, i * .13)}</circle>`; });
+    }
     let delante = '';
+    if (a.includes('gargantilla')) delante += `<path d="M-7,-61Q0,-57 7,-61" fill="none" stroke="#e6ebf3" stroke-width="3.5" stroke-linecap="round"/>`;
     if (a.includes('trompeta')) delante += `<g transform="translate(2 -71) rotate(-12)"><path d="M0,-2H30Q36,-4 42,-12V14Q36,6 30,4H0Z" fill="#ffc83d" stroke="#a87400"/><path d="M10,4v8h14V4" fill="none" stroke="#c99200" stroke-width="3"/><path d="M13,-2v-7M19,-2v-7M25,-2v-7" stroke="#a87400" stroke-width="3"/></g>`;
     if (a.includes('bombo')) delante += `<g>${salto(0, 2, .5, delay)}<circle cy="-20" r="28" fill="#c1121f"/><circle cy="-20" r="21" fill="#fff4dc"/><path d="M-20,-40L20,0M20,-40L-20,0" stroke="#e0b45c" stroke-width="1.5"/></g>`;
     if (a.includes('tarta')) {
@@ -128,9 +153,9 @@
 
     let pez = '';
     if (a.includes('pez')) pez = `<g transform="translate(-3 -40)"><g>${giro(0, 0, -4, 4, 1.6, delay)}<g fill="#ff6a1a" stroke="#ffc928" stroke-width="2.5" stroke-linejoin="round"><path d="M-14,0Q-30,-20 -36,-14Q-29,-7 -33,0Q-29,7 -36,14Q-30,20 -14,4Z"/><path d="M-10,-10Q-12,-27 2,-22Q10,-25 12,-12Z"/></g><ellipse cx="3" cy="0" rx="22" ry="15" fill="#ff7a1a"/><circle cx="14" cy="-3" r="8" fill="#e8331a"/><circle cx="14" cy="-3" r="5" fill="#fff"/><circle cx="15" cy="-3" r="2.8" fill="#111"/><path d="M-2,11Q2,22 11,13Z" fill="#ff6a1a" stroke="#ffc928" stroke-width="2.5"/></g></g><g fill="${piel}"><circle cx="-12" cy="-30" r="5.5"/><circle cx="9" cy="-27" r="5.5"/></g>`;
-    const cuerpo = `<g transform="translate(0 ${piernas ? -34 : 0})">${torso}${cabeza(Object.assign({}, o, { piel, pelo }))}${brazo(-1, bi, ropa, piel, oi, ritmo, delay)}${delante}${brazo(1, bd, ropa, piel, od, ritmo, delay + .3)}${pez}</g>`;
+    const cuerpo = `<g transform="translate(0 ${piernas ? -34 : 0})">${torso}${cabeza(Object.assign({}, o, { piel, pelo }))}${brazo(-1, bi, flecos ? piel : ropa, piel, oi, ritmo, delay)}${delante}${brazo(1, bd, flecos ? piel : ropa, piel, od, ritmo, delay + .3)}${pez}</g>`;
     let abajo = '';
-    if (piernas) abajo = `<path d="M-10,-36L-12,-3M10,-36L12,-3" stroke="${a.includes('vestido') ? piel : '#26233a'}" stroke-width="12" stroke-linecap="round"/>` +
+    if (piernas) abajo = `<path d="M-10,-36L-12,-3M10,-36L12,-3" stroke="${a.includes('vestido') || flecos ? piel : '#26233a'}" stroke-width="12" stroke-linecap="round"/>` +
       (a.includes('vestido') ? `<path d="M-21,-36H21L30,-8H-30Z" fill="${ropa}"/>` : '') +
       `<g fill="#17131f"><ellipse cx="-15" cy="0" rx="9" ry="4.5"/><ellipse cx="15" cy="0" rx="9" ry="4.5"/></g>`;
     return `<g transform="translate(${n(x)} ${n(y)}) scale(${s})">${abajo}<g>${salto(0, -4, ritmo, delay)}${cuerpo}</g></g>`;

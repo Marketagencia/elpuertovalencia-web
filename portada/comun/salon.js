@@ -51,9 +51,8 @@
     /* el show: bailarines, presentador y juegos con el publico */
     const artista = (x, o) => P(Object.assign({ x, y: 560, s: 1.4, piernas: true, ritmo: B }, o));
     s += artista(430, { ropa: '#12003e', piel: '#e8b48c', pelo: '#1f1a1a', a: ['chistera', 'pajarita'], bi: 'cintura', bd: 'saluda' });
-    s += artista(590, { ropa: '#ffd166', piel: '#f6cfae', pelo: '#e0b45c', peinado: 'largo', a: ['vestido', 'tiara'], bi: 'arriba', bd: 'cintura', delay: .2 });
-    s += artista(790, { y: 556, s: 1.7, ropa: '#e91e8c', piel: '#c98b62', pelo: '#1f1a1a', peinado: 'mono', a: ['plumas', 'vestido'], bi: 'arriba', bd: 'arriba' });
-    s += artista(985, { ropa: '#00c4b4', piel: '#8d5a3b', pelo: '#1f1a1a', peinado: 'rizado', a: ['vestido', 'tiara'], bi: 'cintura', bd: 'arriba', delay: .35 });
+    s += artista(645, Object.assign({}, E.artistaAzul, { y: 558, s: 1.65, a: ['flecos', 'maquillaje'], sombra: '#2f7fe0', bi: 'cintura', bd: 'saluda', delay: .2 }));
+    s += artista(880, Object.assign({}, E.artistaFuego, { y: 558, s: 1.65, a: ['flecos', 'maquillaje', 'gargantilla'], bi: 'cintura', bd: 'arriba', od: 'abanico' }));
     s += P(Object.assign({}, E.kike, { x: 1140, y: 562, s: 1.55, piernas: true, a: ['camiseta', 'cruz', 'canta'], bi: 'arriba', bd: 'boca', od: 'micro', ritmo: B }));
     for (let i = 0; i < 4; i++) s += `<g opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.9s" begin="-${i * .47}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${i % 2 ? 26 : -30} -70" dur="1.9s" begin="-${i * .47}s" repeatCount="indefinite"/><g transform="translate(${i % 2 ? 1196 : 1084} 420)" fill="${i % 2 ? '#ffd166' : '#fff'}"><circle r="8"/><rect x="5" y="-28" width="4" height="28"/><path d="M9,-28q16,4 11,20q0,-10 -11,-10z"/></g></g>`;
 

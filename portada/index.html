@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="comun/estilo.css?v=5">
+<link rel="stylesheet" href="comun/estilo.css?v=7">
 <base target="_top">
 <title>Restaurante Puerto Valencia</title>
 <script>if (self !== top) document.documentElement.classList.add('incrustada');</script>
@@ -87,6 +87,7 @@ body{background:#8fd3f4}
 /* sitio para los botones flotantes de WhatsApp y Llamar de la pagina */
 @media (min-width:761px){.incrustada .esquina{right:190px}}
 @media (max-width:760px){
+  .incrustada .rotulo,.incrustada .cartel{bottom:118px}   /* por encima de WhatsApp y Llamar */
   .incrustada .lienzo{height:calc(100vh - 165px);width:calc((100vh - 165px) * 1.17);min-width:100vw;margin-bottom:165px}
   .incrustada .momento{position:fixed;left:calc(50% - 150px);bottom:116px;margin:0}
   .incrustada .esquina{position:fixed;left:8px;right:auto;bottom:12px;width:auto;margin:0;padding:0;flex-direction:column;align-items:flex-start}
@@ -132,13 +133,13 @@ body{background:#8fd3f4}
   </div>
 </div>
 
-<script src="comun/equipo.js?v=5"></script>
-<script src="comun/escenas.js?v=5"></script>
-<script src="comun/edificio.js?v=5"></script>
-<script src="comun/ui.js?v=5"></script>
-<script src="comun/musica.js?v=5"></script>
-<script src="comun/terraza.js?v=5"></script>
-<script src="comun/salon.js?v=5"></script>
+<script src="comun/equipo.js?v=7"></script>
+<script src="comun/escenas.js?v=7"></script>
+<script src="comun/edificio.js?v=7"></script>
+<script src="comun/ui.js?v=7"></script>
+<script src="comun/musica.js?v=7"></script>
+<script src="comun/terraza.js?v=7"></script>
+<script src="comun/salon.js?v=7"></script>
 <script>
 const svg = document.querySelector('.lienzo svg'), E = EDIFICIO, esc = document.querySelector('.escenario'), cartel = document.querySelector('.cartel');
 const arriba = h => h.y < 700;           /* plantas 1 y 2: solo luces al ritmo */
