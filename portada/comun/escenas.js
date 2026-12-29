@@ -50,9 +50,12 @@
     if (peinado === 'coleta') detras += `<path d="M14,-100Q38,-100 30,-62Q24,-80 12,-86Z" fill="${pelo}"/>`;
     if (peinado === 'mono') detras += `<circle cy="-108" r="10" fill="${pelo}"/>`;
     if (peinado === 'rizado') for (let i = 0; i < 9; i++) { const t = Math.PI * (.95 + i * .1375); detras += `<circle cx="${n(Math.cos(t) * 20)}" cy="${n(-85 + Math.sin(t) * 20)}" r="9" fill="${pelo}"/>`; }
+    if (peinado === 'afro') detras += [[-24, -92, 12], [-16, -106, 12], [-3, -112, 13], [11, -110, 12], [22, -101, 12], [28, -88, 12], [-29, -79, 12], [-28, -65, 11], [28, -73, 12], [26, -59, 11], [-23, -54, 9], [21, -49, 8]].map(([cx, cy, rr]) => `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${pelo}"/>`).join('');
     if (a.includes('velo')) detras += `<path d="M-14,-102Q-48,-84 -38,-24L-16,-40ZM14,-102Q48,-84 38,-24L16,-40Z" fill="#fff" opacity=".88"/>`;
 
-    if (peinado === 'jefe') {
+    if (peinado === 'afro') delante += [[-18, -92, 6], [-13, -100, 7.5], [-4, -103, 7.5], [6, -103, 7.5], [14, -99, 7], [19, -91, 5.5]].map(([cx, cy, rr]) => `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${pelo}"/>`).join('') + `<path d="M-12,-104q4,-3 7,1M3,-106q4,-3 7,1" stroke="#4a3a34" stroke-width="1.4" fill="none"/>`;
+    else if (peinado === 'durag') delante += `<path d="M-21,-85Q-24,-109 0,-109Q24,-109 21,-85Q12,-95 0,-95Q-12,-95 -21,-85Z" fill="#17151a"/><path d="M-19,-92Q0,-103 19,-92M-2,-108Q3,-103 2,-96" stroke="#3b3742" stroke-width="1.5" fill="none"/>`;
+    else if (peinado === 'jefe') {
       const canas = o.canas || pelo;
       delante += `<path d="M-20,-82Q-23,-103 -12,-107H12Q23,-103 20,-82L17,-94Q9,-99 0,-97Q-9,-99 -17,-94Z" fill="${pelo}"/>` +
         [[-17, -101, 5.5], [-11, -106, 6.5], [-3, -109, 7], [6, -109.5, 7], [13, -106, 6], [18, -100, 4.5]].map(([cx, cy, rr]) => `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${pelo}"/>`).join('') +
@@ -66,6 +69,11 @@
       `<path d="M-7,-74Q0,-66 7,-74Z" fill="#7a2230"/>`;
     if (o.ojos) cara += `<g fill="${o.ojos}"><circle cx="-7" cy="-83" r="2.3"/><circle cx="7" cy="-83" r="2.3"/></g><g fill="#14202a"><circle cx="-7" cy="-83" r="1.1"/><circle cx="7" cy="-83" r="1.1"/></g><path d="M-12,-89q5,-2.5 9,0M3,-89q4,-2.5 9,0" stroke="${pelo}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
     if (barba === 'canosa') cara = `<path d="M-19,-80Q-17,-60 0,-58Q17,-60 19,-80Q13,-70 8,-74Q0,-79 -8,-74Q-13,-70 -19,-80Z" fill="${o.canas || pelo}" opacity=".85"/>` + cara + `<path d="M-9,-74Q-4,-78 0,-76Q4,-78 9,-74" stroke="${o.canas || pelo}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    if (barba === 'poblada') cara = `<path d="M-19,-83Q-20,-56 0,-52Q20,-56 19,-83Q14,-72 9,-77Q0,-81 -9,-77Q-14,-72 -19,-83Z" fill="${pelo}"/>` + cara + `<path d="M-10,-75Q-5,-79 0,-77Q5,-79 10,-75" stroke="${pelo}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    if (a.includes('aros')) cara += `<g fill="none" stroke="#e9b21e" stroke-width="2.4"><circle cx="-20" cy="-72" r="5"/><circle cx="20" cy="-72" r="5"/></g>`;
+    if (o.mechas) delante += `<path d="M-19,-88Q-24,-70 -18,-52M19,-88Q24,-70 18,-52M-15,-95Q-20,-90 -21,-80" stroke="${o.mechas}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    if (a.includes('sonrisa')) cara += `<path d="M-8,-74Q0,-64 8,-74Z" fill="#7a2230"/><path d="M-7,-73.5H7Q4,-70 0,-70Q-4,-70 -7,-73.5Z" fill="#fff"/>`;
+    if (a.includes('canta')) cara += `<ellipse cy="-70" rx="5.5" ry="6" fill="#4a1420" stroke="#c96a6a" stroke-width="1.2"><animate attributeName="ry" values="6.5;2.5;5;3;6.5" dur=".95s" repeatCount="indefinite"/></ellipse><path d="M-4,-74Q0,-72 4,-74" stroke="#fff" stroke-width="2" fill="none"/>`;
     if (barba === 'completa') cara = `<path d="M-19,-82Q-18,-58 0,-57Q18,-58 19,-82Q14,-72 8,-76Q0,-80 -8,-76Q-14,-72 -19,-82Z" fill="${pelo}"/>` + cara;
     if (barba === 'sombra') cara = `<path d="M-18,-78Q-16,-60 0,-59Q16,-60 18,-78Q8,-66 0,-68Q-8,-66 -18,-78Z" fill="${pelo}" opacity=".28"/>` + cara;
     if (barba === 'perilla') cara += `<path d="M-6,-67Q0,-58 6,-67Q0,-63 -6,-67Z" fill="${pelo}" stroke="${pelo}" stroke-width="3"/>`;
@@ -98,6 +106,8 @@
     if (a.includes('corbata')) torso += `<path d="M-9,-59L0,-48L9,-59Z" fill="#fff"/><path d="M-3,-50H3L6,-20L0,-13L-6,-20Z" fill="#e91e8c"/>`;
     if (a.includes('pajarita')) torso += `<path d="M-9,-59L0,-46L9,-59Z" fill="#fff"/><path d="M-9,-58L0,-53L9,-58V-49L0,-53L-9,-49Z" fill="#c1121f"/>`;
     if (a.includes('camisa')) torso += `<path d="M-8,-59L0,-44L8,-59Z" fill="${piel}"/><path d="M-9,-60L-13,-49L-3,-47L0,-44ZM9,-60L13,-49L3,-47L0,-44Z" fill="#fff" stroke="#c3d0e4" stroke-width="1.2"/><path d="M0,-44V2" stroke="#c3d0e4" stroke-width="1.2"/><g fill="#b4c2da"><circle cx="3" cy="-33" r="1.5"/><circle cx="3" cy="-20" r="1.5"/><circle cx="3" cy="-7" r="1.5"/></g>`;
+    if (a.includes('camiseta')) torso += `<path d="M-9,-59Q0,-49 9,-59Z" fill="${piel}"/><path d="M-10,-59Q0,-47 10,-59" fill="none" stroke="#3d3a48" stroke-width="2"/>`;
+    if (a.includes('cruz')) torso += `<path d="M-7,-56L0,-45L7,-56" fill="none" stroke="#c9d0dc" stroke-width="1.2"/><path d="M0,-45V-37M-3,-42.5H3" stroke="#e6ebf3" stroke-width="2.3" stroke-linecap="round"/>`;
     if (a.includes('delantal')) torso += `<path d="M-13,-38H13L17,2H-17Z" fill="#c1121f"/><path d="M-13,-38L-7,-57M13,-38L7,-57" stroke="#c1121f" stroke-width="2.5"/>`;
     if (a.includes('chef')) torso += `<g fill="#999"><circle cx="-6" cy="-36" r="2"/><circle cx="6" cy="-36" r="2"/><circle cx="-6" cy="-22" r="2"/><circle cx="6" cy="-22" r="2"/></g>`;
     if (a.includes('banda')) torso += `<path d="M-20,-48L-10,-56L22,-10V4L14,2Z" fill="#ff3d9a"/><path d="M-15,-52L18,-4" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/>`;
@@ -247,6 +257,10 @@
     sala: (W, o) => pared(W, '#ff8c42', '#b5502b') + guirnalda(W) +
       reparto(W, o, p => del('camarera', Object.assign(p, { a: ['delantal'], bi: 'cintura', bd: 'arriba', od: 'coctel', ritmo: .9 })),
         [Object.assign({}, window.EQUIPO.camarero, { bd: 'saluda', a: ['pajarita'] }), G.chico('#00c4b4', '#5a3826')]),
+
+    /* Kike en el porton de la cena show */
+    puerta: (W, o) => pared(W, '#e0569b', '#a9368a') + guirnalda(W) +
+      del('kike', { x: W / 2, y: 162, a: ['camiseta', 'cruz', 'sonrisa'], bi: 'cintura', bd: 'saluda', ritmo: 1.3 }),
 
     bienvenida: (W, o) => pared(W, '#ffcf8a', '#8a4b2d') + guirnalda(W) +
       reparto(W, o, p => del('jefe', Object.assign(p, { a: ['camisa', 'pez'], bi: 'frente', bd: 'frente', ritmo: 1.4 })),

@@ -54,13 +54,14 @@
     s += artista(590, { ropa: '#ffd166', piel: '#f6cfae', pelo: '#e0b45c', peinado: 'largo', a: ['vestido', 'tiara'], bi: 'arriba', bd: 'cintura', delay: .2 });
     s += artista(790, { y: 556, s: 1.7, ropa: '#e91e8c', piel: '#c98b62', pelo: '#1f1a1a', peinado: 'mono', a: ['plumas', 'vestido'], bi: 'arriba', bd: 'arriba' });
     s += artista(985, { ropa: '#00c4b4', piel: '#8d5a3b', pelo: '#1f1a1a', peinado: 'rizado', a: ['vestido', 'tiara'], bi: 'cintura', bd: 'arriba', delay: .35 });
-    s += P(Object.assign({}, E.animador, { x: 1130, y: 562, s: 1.42, piernas: true, bi: 'arriba', bd: 'boca', od: 'micro', ritmo: B }));
+    s += P(Object.assign({}, E.kike, { x: 1140, y: 562, s: 1.55, piernas: true, a: ['camiseta', 'cruz', 'canta'], bi: 'arriba', bd: 'boca', od: 'micro', ritmo: B }));
+    for (let i = 0; i < 4; i++) s += `<g opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.9s" begin="-${i * .47}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${i % 2 ? 26 : -30} -70" dur="1.9s" begin="-${i * .47}s" repeatCount="indefinite"/><g transform="translate(${i % 2 ? 1196 : 1084} 420)" fill="${i % 2 ? '#ffd166' : '#fff'}"><circle r="8"/><rect x="5" y="-28" width="4" height="28"/><path d="M9,-28q16,4 11,20q0,-10 -11,-10z"/></g></g>`;
 
     /* sala: mesas, camareros y publico */
     s += mesa(560, 480, 716, .92);
     s += mesa(-30, 530, 758, 1.22) + mesa(1100, 530, 758, 1.22);
-    s += P(Object.assign({}, E.camarera, { x: 535, y: 815, s: 1.3, piernas: true, a: ['delantal'], bi: 'cintura', bd: 'arriba', od: 'coctel', ritmo: B * 2 }));
-    s += P(Object.assign({}, E.camarero, { x: 1068, y: 815, s: 1.3, piernas: true, a: ['pajarita'], bi: 'arriba', bd: 'cintura', od: null, oi: 'jarra', ritmo: B * 2 }));
+    s += P(Object.assign({}, E.mayuli, { x: 535, y: 818, s: 1.45, piernas: true, a: ['delantal', 'aros', 'sonrisa'], bi: 'cintura', bd: 'arriba', ritmo: B * 2 }));
+    s += P(Object.assign({}, E.cristiane, { x: 1068, y: 818, s: 1.45, piernas: true, a: ['delantal', 'sonrisa'], bi: 'arriba', bd: 'cintura', ritmo: B * 2 }));
     for (let i = 0; i < 9; i++) {
       const x = 70 + i * 185 + (r() - .5) * 40;
       s += gente(x, 985 + r() * 25, 1.75, { espaldas: true, bi: uno(['arriba', 'abajo']), bd: 'arriba', od: uno(['copa', null, 'servilleta']), oi: null });

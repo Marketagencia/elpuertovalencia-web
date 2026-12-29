@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="comun/estilo.css?v=1">
+<link rel="stylesheet" href="comun/estilo.css?v=5">
 <base target="_top">
 <title>Restaurante Puerto Valencia</title>
 <script>if (self !== top) document.documentElement.classList.add('incrustada');</script>
@@ -132,13 +132,13 @@ body{background:#8fd3f4}
   </div>
 </div>
 
-<script src="comun/equipo.js?v=1"></script>
-<script src="comun/escenas.js?v=1"></script>
-<script src="comun/edificio.js?v=1"></script>
-<script src="comun/ui.js?v=1"></script>
-<script src="comun/musica.js?v=1"></script>
-<script src="comun/terraza.js?v=1"></script>
-<script src="comun/salon.js?v=1"></script>
+<script src="comun/equipo.js?v=5"></script>
+<script src="comun/escenas.js?v=5"></script>
+<script src="comun/edificio.js?v=5"></script>
+<script src="comun/ui.js?v=5"></script>
+<script src="comun/musica.js?v=5"></script>
+<script src="comun/terraza.js?v=5"></script>
+<script src="comun/salon.js?v=5"></script>
 <script>
 const svg = document.querySelector('.lienzo svg'), E = EDIFICIO, esc = document.querySelector('.escenario'), cartel = document.querySelector('.cartel');
 const arriba = h => h.y < 700;           /* plantas 1 y 2: solo luces al ritmo */
@@ -146,7 +146,7 @@ const arriba = h => h.y < 700;           /* plantas 1 y 2: solo luces al ritmo *
 /* ---------- la calle ---------- */
 const nube = (x, y, k, d) => `<g><animateTransform attributeName="transform" type="translate" from="-500 0" to="1900 0" dur="${d}s" begin="-${x}s" repeatCount="indefinite"/><g transform="translate(0 ${y}) scale(${k})" fill="#fff" opacity=".92"><ellipse rx="70" ry="24"/><circle cx="-20" cy="-18" r="28"/><circle cx="24" cy="-12" r="22"/></g></g>`;
 const paseo = (dur, ini, de, a, dibujo) => `<g class="paseo" style="pointer-events:none"><animateTransform attributeName="transform" type="translate" from="${de} 0" to="${a} 0" dur="${dur}s" begin="-${ini}s" repeatCount="indefinite"/>${dibujo}</g>`;
-const vespa = `<g transform="translate(0 978)"><g fill="#222"><circle cx="-42" r="17"/><circle cx="46" r="17"/></g><g fill="#c9ced6"><circle cx="-42" r="7"/><circle cx="46" r="7"/></g><path d="M-68,-6q4,-36 40,-32l14,26h30l18,-40h12l-6,42q-10,14 -30,12h-78z" fill="#00c4b4"/><rect x="-52" y="-44" width="44" height="10" rx="5" fill="#2a2230"/></g>`;
+const vespa = `<g transform="translate(0 978)"><g fill="#222"><circle cx="-42" r="17"/><circle cx="46" r="17"/></g><g fill="#c9ced6"><circle cx="-42" r="7"/><circle cx="46" r="7"/></g><path d="M-68,-6q4,-36 40,-32l14,26h30l18,-40h12l-6,42q-10,14 -30,12h-78z" fill="#00c4b4"/><rect x="-52" y="-44" width="44" height="10" rx="5" fill="#2a2230"/><path d="M-30,-44L2,-42L14,-10" fill="none" stroke="#26233a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="19" cy="-8" rx="10" ry="5" fill="#17131f"/><path d="M-30,-44Q-34,-72 -18,-78Q-4,-76 -10,-58L-20,-42Z" fill="#e91e8c"/><g transform="translate(-10 -92)"><circle r="13" fill="#e8b48c"/><path d="M-15,1Q-17,-18 1,-17Q17,-16 15,-2L2,-4Q-4,-4 -5,5Q-12,7 -15,1Z" fill="#ffd166" stroke="#a87400" stroke-width="1.5"/><path d="M-5,5Q0,13 9,9" fill="none" stroke="#5a3826" stroke-width="1.5"/><circle cx="7" cy="0" r="2" fill="#2a1c18"/><path d="M4,6q4,3 7,0" fill="none" stroke="#7a2230" stroke-width="1.8" stroke-linecap="round"/></g><path d="M-16,-70Q4,-52 36,-52" fill="none" stroke="#e91e8c" stroke-width="9" stroke-linecap="round"/><circle cx="38" cy="-52" r="5.5" fill="#e8b48c"/><path d="M36,-52l12,-3" stroke="#222" stroke-width="4" stroke-linecap="round"/></g>`;
 const amiga = (x, o) => PV.persona(Object.assign({ x, y: 936, s: .72, piernas: true }, o));
 const notita = (x, y, c, d) => `<g opacity="0" style="pointer-events:none"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="-${d}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;-14 -60" dur="2.4s" begin="-${d}s" repeatCount="indefinite"/><g transform="translate(${x} ${y})" fill="${c}"><circle r="7"/><rect x="5" y="-24" width="3.5" height="24"/><path d="M8,-24q14,3 9,17q0,-9 -9,-9z"/></g></g>`;
 const blanco = t => t.replace(/(fill|stroke)="#[0-9a-fA-F]{3,8}"/g, '$1="#fff"');   /* silueta para la mascara */
@@ -184,8 +184,8 @@ E.H.forEach((h, i) => {
   }
   if (h.id === 'barra') {
     const hoja = (lado, x) => `<g class="hoja ${lado}"><rect x="${x}" y="${h.y}" width="${h.w/2}" height="${h.h}" fill="#6b3a22" stroke="#3d2013" stroke-width="3"/><rect x="${x + 9}" y="${h.y + 34}" width="${h.w/2 - 18}" height="44" rx="3" fill="none" stroke="#3d2013" stroke-width="3"/><rect x="${x + 9}" y="${h.y + 90}" width="${h.w/2 - 18}" height="48" rx="3" fill="none" stroke="#3d2013" stroke-width="3"/><circle cx="${lado === 'i' ? x + h.w/2 - 7 : x + 7}" cy="${h.y + 84}" r="3" fill="#ffd166"/></g>`;
-    s += `<g class="puerta-show hueco" tabindex="-1" role="button" aria-label="Entrar a la cena con espectáculo"><clipPath id="c${i}"><path d="${E.silueta(h)}"/></clipPath>
-      <g clip-path="url(#c${i})">${PV.hueco(h.id, h.x, h.y, h.w, h.h)}${hoja('i', h.x)}${hoja('d', h.x + h.w/2)}</g>
+    s += `<g class="puerta-show hueco" tabindex="-1" role="button" aria-label="Kike os recibe: entrar a la cena con espectáculo"><clipPath id="c${i}"><path d="${E.silueta(h)}"/></clipPath>
+      <g clip-path="url(#c${i})">${PV.hueco('puerta', h.x, h.y, h.w, h.h)}${hoja('i', h.x)}${hoja('d', h.x + h.w/2)}</g>
       <path class="marco" d="${E.silueta(h)}"/></g>`;
     return;
   }
@@ -216,7 +216,7 @@ s += `<g class="puerta-terraza" tabindex="0" role="button" aria-label="Entrar a 
   <circle cx="72" cy="874" r="3" fill="#ffd166"/><circle cx="84" cy="874" r="3" fill="#ffd166"/>
   <g class="solo-dia"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur=".95s" repeatCount="indefinite"/><rect x="6" y="728" width="146" height="50" rx="12" fill="#cc1a78" stroke="#fff" stroke-width="3"/><path d="M68,777h22l-11,14z" fill="#cc1a78"/><text x="79" y="764" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="33" letter-spacing="2" fill="#fff">TERRAZA</text></g></g>
 </g>`;
-s += paseo(22, 6, -200, 1600, vespa) + paseo(46, 14, 1500, -200, amiga(0,{ropa:'#e91e8c',pelo:'#e0b45c',peinado:'largo',a:['vestido','velo'],bd:'saluda',ritmo:.7}) + amiga(58,{ropa:'#00c4b4',pelo:'#1f1a1a',peinado:'mono',piel:'#c98b62',a:['vestido'],bi:'arriba',ritmo:.65}) + amiga(116,{ropa:'#ff8c42',pelo:'#5a3826',peinado:'coleta',a:['vestido','gorro'],ritmo:.75}));
+s += paseo(22, 6, -200, 1600, vespa) + `<g class="solo-dia">${paseo(46, 14, 1500, -200, amiga(0,{ropa:'#e91e8c',pelo:'#e0b45c',peinado:'largo',a:['vestido','velo'],bd:'saluda',ritmo:.7}) + amiga(58,{ropa:'#00c4b4',pelo:'#1f1a1a',peinado:'mono',piel:'#c98b62',a:['vestido'],bi:'arriba',ritmo:.65}) + amiga(116,{ropa:'#ff8c42',pelo:'#5a3826',peinado:'coleta',a:['vestido','gorro'],ritmo:.75}))}</g>`;
 
 /* ---------- anochecer ---------- */
 s += `<rect class="ocaso" x="-3000" y="-2000" width="7360" height="3700" fill="url(#atardecer)"/>`;
@@ -264,7 +264,7 @@ cartel.querySelector('.volver').onclick = salir;
 /* ---------- dia y noche ---------- */
 const MOMENTOS = {
   dia:   { sub: 'De día, entra por la puerta negra: la charanga está montada', boton: '🎺 Entrar a la comida' },
-  noche: { sub: 'De noche se encienden las luces: entra por la puerta de la derecha', boton: '🎭 Entrar al show' }
+  noche: { sub: 'De noche se encienden las luces: Kike os espera en la puerta de la derecha', boton: '🎭 Entrar al show' }
 };
 const bEntrar = document.querySelector('.entrar'), showCartel = svg.querySelector('.cartel-show'), portonShow = svg.querySelector('.puerta-show'), puerta = svg.querySelector('.puerta-terraza');
 let momento = 'dia';

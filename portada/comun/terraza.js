@@ -68,11 +68,13 @@
 
     /* mesas llenas */
     s += mesa(70, 585, 684, .95) + mesa(945, 585, 684, .95);
-    /* el animador y la novia, en el pasillo */
-    s += P(Object.assign({}, window.EQUIPO.animador, { x: 752, y: 760, s: 1.25, piernas: true, a: ['gafassol'], bi: 'arriba', bd: 'boca', od: 'micro', ritmo: B }));
+    /* Kike cantando y la novia, en el pasillo */
+    s += P(Object.assign({}, window.EQUIPO.kike, { x: 742, y: 765, s: 1.5, piernas: true, a: ['camiseta', 'cruz', 'canta'], bi: 'arriba', bd: 'boca', od: 'micro', ritmo: B }));
+    for (let i = 0; i < 4; i++) s += `<g opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.9s" begin="-${i * .47}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${i % 2 ? 26 : -30} -70" dur="1.9s" begin="-${i * .47}s" repeatCount="indefinite"/><g transform="translate(${i % 2 ? 790 : 696} 640)" fill="${i % 2 ? '#e91e8c' : '#12003e'}"><circle r="8"/><rect x="5" y="-28" width="4" height="28"/><path d="M9,-28q16,4 11,20q0,-10 -11,-10z"/></g></g>`;
     s += P({ x: 862, y: 772, s: 1.28, piernas: true, ropa: '#ffffff', piel: '#e8b48c', pelo: '#5a3826', peinado: 'largo', a: ['velo', 'tiara', 'banda', 'vestido'], bi: 'arriba', bd: 'arriba', od: 'servilleta', ritmo: B, delay: .2 });
     s += mesa(-30, 700, 838, 1.32) + mesa(930, 700, 838, 1.32);
-    s += P(Object.assign({}, window.EQUIPO.camarera, { x: 800, y: 905, s: 1.5, a: ['delantal'], bi: 'arriba', bd: 'brindis', od: 'coctel', ritmo: B * 2 }));
+    s += P(Object.assign({}, window.EQUIPO.mayuli, { x: 716, y: 908, s: 1.5, a: ['delantal', 'aros', 'sonrisa'], bi: 'arriba', bd: 'cintura', ritmo: B * 2 }));
+    s += P(Object.assign({}, window.EQUIPO.cristiane, { x: 884, y: 912, s: 1.5, a: ['delantal', 'sonrisa'], bi: 'cintura', bd: 'saluda', ritmo: B * 2, delay: .4 }));
 
     /* guirnaldas de luces y confeti */
     [[0, 800, 22], [800, 1600, 22], [200, 1400, 58]].forEach(([a, b, y], k) => {
