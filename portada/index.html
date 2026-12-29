@@ -139,6 +139,7 @@ body{background:#8fd3f4}
 <script src="comun/ui.js?v=8"></script>
 <script src="comun/musica.js?v=8"></script>
 <script src="comun/terraza.js?v=8"></script>
+<script src="comun/palomas.js?v=3"></script>
 <script src="comun/salon.js?v=8"></script>
 <script>
 const svg = document.querySelector('.lienzo svg'), E = EDIFICIO, esc = document.querySelector('.escenario'), cartel = document.querySelector('.cartel');
@@ -392,6 +393,9 @@ function latido() {
 }
 if (UI.quieto) luces.forEach((v, i) => { v.color.setAttribute('fill', COLORES[i % 6]); v.barras.forEach(b => b.setAttribute('opacity', 0)); });
 else latido();
+
+/* palomas: se quedan quietas si no se ve la calle */
+PALOMAS.init({ svg, quieto: UI.quieto, activo: () => !abierta && visible });
 </script>
 </body>
 </html>
