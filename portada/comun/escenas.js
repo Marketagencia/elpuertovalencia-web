@@ -85,6 +85,7 @@
     if (barba === 'canosa') cara = `<path d="M-19,-80Q-17,-60 0,-58Q17,-60 19,-80Q13,-70 8,-74Q0,-79 -8,-74Q-13,-70 -19,-80Z" fill="${o.canas || pelo}" opacity=".85"/>` + cara + `<path d="M-9,-74Q-4,-78 0,-76Q4,-78 9,-74" stroke="${o.canas || pelo}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
     if (barba === 'poblada') cara = `<path d="M-19,-83Q-20,-56 0,-52Q20,-56 19,-83Q14,-72 9,-77Q0,-81 -9,-77Q-14,-72 -19,-83Z" fill="${pelo}"/>` + cara + `<path d="M-10,-75Q-5,-79 0,-77Q5,-79 10,-75" stroke="${pelo}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
     if (a.includes('maquillaje')) cara += `<path d="M-12,-87q5,-4 10,0M2,-87q5,-4 10,0" stroke="${o.sombra || '#8a5a86'}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6,-73Q-3,-76 0,-74Q3,-76 6,-73Q0,-65 -6,-73Z" fill="#c8102e"/>`;
+    if (a.includes('sopla')) cara += `<ellipse cy="-71" rx="9" ry="6" fill="${barba ? pelo : piel}"/><ellipse cy="-71" rx="3.4" ry="4" fill="#7a2230" stroke="#c96a6a" stroke-width="1.2"/><g fill="#ff7a7a" opacity=".45"><circle cx="-11" cy="-74" r="5.5"/><circle cx="11" cy="-74" r="5.5"/></g>`;
     if (a.includes('aros')) cara += `<g fill="none" stroke="#e9b21e" stroke-width="2.4"><circle cx="-20" cy="-72" r="5"/><circle cx="20" cy="-72" r="5"/></g>`;
     if (o.mechas) delante += `<path d="M-19,-88Q-24,-70 -18,-52M19,-88Q24,-70 18,-52M-15,-95Q-20,-90 -21,-80" stroke="${o.mechas}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
     if (a.includes('sonrisa')) cara += `<path d="M-8,-74Q0,-64 8,-74Z" fill="#7a2230"/><path d="M-7,-73.5H7Q4,-70 0,-70Q-4,-70 -7,-73.5Z" fill="#fff"/>`;
@@ -122,6 +123,9 @@
     if (a.includes('pajarita')) torso += `<path d="M-9,-59L0,-46L9,-59Z" fill="#fff"/><path d="M-9,-58L0,-53L9,-58V-49L0,-53L-9,-49Z" fill="#c1121f"/>`;
     if (a.includes('camisa')) torso += `<path d="M-8,-59L0,-44L8,-59Z" fill="${piel}"/><path d="M-9,-60L-13,-49L-3,-47L0,-44ZM9,-60L13,-49L3,-47L0,-44Z" fill="#fff" stroke="#c3d0e4" stroke-width="1.2"/><path d="M0,-44V2" stroke="#c3d0e4" stroke-width="1.2"/><g fill="#b4c2da"><circle cx="3" cy="-33" r="1.5"/><circle cx="3" cy="-20" r="1.5"/><circle cx="3" cy="-7" r="1.5"/></g>`;
     if (a.includes('camiseta')) torso += `<path d="M-9,-59Q0,-49 9,-59Z" fill="${piel}"/><path d="M-10,-59Q0,-47 10,-59" fill="none" stroke="#3d3a48" stroke-width="2"/>`;
+    if (a.includes('traje')) torso += `<path d="M-10,-59L0,-28L10,-59Z" fill="#fff"/>` +
+      (o.corbata ? `<path d="M-3,-55h6l-1.5,5l3,15l-4.5,6l-4.5,-6l3,-15z" fill="${o.corbata}"/>` : `<path d="M-6,-59L0,-46L6,-59Z" fill="${piel}"/>`) +
+      `<path d="M-10,-59L-15,-45L-9,-43L0,-28ZM10,-59L15,-45L9,-43L0,-28Z" fill="#00000040" stroke="#ffffff55" stroke-width="1"/><circle cy="-19" r="2" fill="#ffffffaa"/><circle cy="-9" r="2" fill="#ffffffaa"/>`;
     if (a.includes('cruz')) torso += `<path d="M-7,-56L0,-45L7,-56" fill="none" stroke="#c9d0dc" stroke-width="1.2"/><path d="M0,-45V-37M-3,-42.5H3" stroke="#e6ebf3" stroke-width="2.3" stroke-linecap="round"/>`;
     if (a.includes('delantal')) torso += `<path d="M-13,-38H13L17,2H-17Z" fill="#c1121f"/><path d="M-13,-38L-7,-57M13,-38L7,-57" stroke="#c1121f" stroke-width="2.5"/>`;
     if (a.includes('chef')) torso += `<g fill="#999"><circle cx="-6" cy="-36" r="2"/><circle cx="6" cy="-36" r="2"/><circle cx="-6" cy="-22" r="2"/><circle cx="6" cy="-22" r="2"/></g>`;
