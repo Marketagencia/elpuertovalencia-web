@@ -845,6 +845,7 @@
       })
       .then(res => res.json())
       .then(respuesta => {
+        if (String(respuesta.success) !== 'true') throw new Error('Envío rechazado');
         if (window.medirFormulario) medirFormulario(respuesta);
         btn.textContent = '✅ ¡Solicitud enviada! Te contactamos pronto';
         btn.style.background = '#2e7d32';

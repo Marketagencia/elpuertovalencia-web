@@ -1587,6 +1587,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:fl
       })
       .then(res => res.json())
       .then(respuesta => {
+        if (String(respuesta.success) !== 'true') throw new Error('Envío rechazado');
         if (window.medirFormulario) medirFormulario(respuesta);
         btn.textContent = '✅ ¡Solicitud enviada! Te contactamos pronto';
         btn.style.background = '#2e7d32';
